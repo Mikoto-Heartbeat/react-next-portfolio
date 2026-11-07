@@ -2,9 +2,29 @@ import type { Post } from "@/types/post";
 
 export const samplePosts: Post[] = [
   {
+    id: "future-plan",
+    slug: "future-plan",
+    title: "素早く日記を毎日書けるようになるアプリ開発",
+    description:
+      "日記を書きたくても、毎度３日坊主で終わってしまうジレンマから脱したいという僕自身の悩みから生まれた個人企画。",
+    content: [
+      "Pythonをメインに扱い、主に3つの機能を搭載したアプリを開発します。",
+      "1つ目は、夜のダイアリーライティング。22時から23時59分の間にデスクトップを開けた時、日記記入システムが起動します。",
+      "2つ目は、朝の今日のスケジュールを手軽に確認。天気情報、最近の急上昇ニュースを取得し、無操作の一目で知ることができます。",
+      "3つ目は、朝の機能、夜の機能ともに、記入が完了するまで他の作業を行えなくなるというルール機能を搭載していることです。",
+      "ポイントは日記を３日坊主で終わらせない。絶対に継続させることです。便利機能と完了ルールを掛け算することで継続のレールを構築しています。"
+    ],
+    publishedAt: "2026-11-2T00:00:00.000Z",
+    thumbnail: {
+      url: "/images/sample-blog-03.svg",
+      width: 1200,
+      height: 675,
+    },
+  },
+  {
     id: "first-post",
     slug: "first-post",
-    title: "ポートフォリオ制作を始めました",
+    title: "ポートフォリオ制作に挑む",
     description:
       "Next.jsの雛形を起動し、これから制作するサイトの目的を整理しました。",
     content: [
@@ -33,24 +53,6 @@ export const samplePosts: Post[] = [
     publishedAt: "2026-10-31T00:00:00.000Z",
     thumbnail: {
       url: "/images/sample-blog-02.svg",
-      width: 1200,
-      height: 675,
-    },
-  },
-  {
-    id: "future-plan",
-    slug: "future-plan",
-    title: "これから追加したい内容",
-    description:
-      "プロフィール、作品紹介、ブログをどのように充実させるか計画します。",
-    content: [
-      "プロフィールには、学習している技術だけでなく、どのようなものを作りたいかを書きます。",
-      "作品紹介では、完成画面だけでなく、目的、担当した内容、工夫した点も説明します。",
-      "ブログには、授業で起きた問題と、どう解決したかを記録します。",
-    ],
-    publishedAt: "2026-10-24T00:00:00.000Z",
-    thumbnail: {
-      url: "/images/sample-blog-03.svg",
       width: 1200,
       height: 675,
     },
