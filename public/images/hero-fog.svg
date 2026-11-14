@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="150" y1="50" x2="1650" y2="950" gradientUnits="userSpaceOnUse"><stop stop-color="#aaa69d"/><stop offset=".48" stop-color="#666b67"/><stop offset="1" stop-color="#292f2c"/></linearGradient>
+    <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(900 380 -510 1210 1190 260)" gradientUnits="userSpaceOnUse"><stop stop-color="#d7cfc2" stop-opacity=".86"/><stop offset=".45" stop-color="#9b9a91" stop-opacity=".34"/><stop offset="1" stop-color="#484f4c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="far" x1="650" y1="440" x2="1050" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#59615e"/><stop offset="1" stop-color="#252c2a"/></linearGradient>
+    <linearGradient id="near" x1="790" y1="520" x2="1180" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#414946"/><stop offset="1" stop-color="#171d1b"/></linearGradient>
+    <linearGradient id="water" x1="960" y1="820" x2="960" y2="1200" gradientUnits="userSpaceOnUse"><stop stop-color="#444c49"/><stop offset="1" stop-color="#111715"/></linearGradient>
+    <linearGradient id="mist" x1="150" y1="660" x2="1760" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#d0ccc1" stop-opacity="0"/><stop offset=".43" stop-color="#d0ccc1" stop-opacity=".42"/><stop offset="1" stop-color="#d0ccc1" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1920v1200H0z"/><path fill="url(#light)" d="M0 0h1920v1200H0z"/>
+  <path fill="#313936" fill-opacity=".42" d="m0 580 160-58 100 47 154-174 100 89 180-206 122 144 118-72 114 132 158-190 112 125 134-89 168 99v367H0z"/>
+  <path fill="url(#far)" d="m0 743 141-106 84 41 144-116 85 54 138-182 68 56 93-151 91 90 87-45 129 164 103-90 105 81 159-147 103 72 143-44 67 48v329H0z"/>
+  <path fill="url(#near)" d="m0 821 134-71 101 20 119-71 80 44 170-103 92 58 132-28 96 66 151-99 87 39 132-35 125 61 112-43 189 66v275H0z"/>
+  <path fill="url(#mist)" d="M0 637c222-42 370 42 576 11 214-33 329-94 570-59 270 40 441-34 774-5v209H0z"/>
+  <path fill="url(#water)" d="M0 815c248 22 449-17 682 4 277 24 457-15 679-2 192 11 360-5 559-16v399H0z"/>
+  <g stroke="#d0d0c8" stroke-opacity=".14"><path d="M148 894c178 3 265-11 426 0m230 20c206-7 344 13 501 2m167-22c145 1 234 9 349-4"/><path d="M64 967c155 8 310-5 438 4m151 32c228-8 360 4 495 1m191-26c177 0 295 13 504 3"/><path d="M211 1067c209-4 324 13 451 4m154-22c185 0 277 11 432 3m168 31c181-3 291 4 427-6"/><path d="M0 1143c243 8 361-8 518 1m245 18c211-10 387 8 560-2m162-25c140 5 263 6 435-4"/></g>
+  <path fill="#111715" fill-opacity=".28" d="M0 0h1920v1200H0z"/>
+</svg>

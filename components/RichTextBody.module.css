@@ -1,5 +1,62 @@
-.body { overflow-wrap: anywhere; }
-.body img { max-width: 100%; height: auto; }
-.body pre { overflow-x: auto; }
-.body table { display: block; max-width: 100%; overflow-x: auto; }
-.body :is(h2, h3, h4, p, ul, ol, blockquote, pre, figure, table) { margin-block: 1em; }
+.body {
+  overflow-wrap: anywhere;
+  color: rgb(242 238 229 / 86%);
+  line-height: 1.95;
+}
+
+.body :is(h2, h3, h4) {
+  margin-block: 2.3em 0.8em;
+  color: var(--color-ivory);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.body h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+}
+
+.body h3 {
+  font-size: 1.5rem;
+}
+
+.body :is(p, ul, ol, blockquote, pre, figure, table) {
+  margin-block: 1em;
+}
+
+.body a {
+  color: var(--color-warm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.body pre {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  background: #0d1210;
+  padding: 1rem;
+}
+
+.body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.body :is(th, td) {
+  border: 1px solid var(--color-border);
+  padding: 0.55rem 0.75rem;
+}
+
+.body blockquote {
+  border-left: 1px solid var(--color-warm);
+  margin-inline: 0;
+  padding-left: 1rem;
+  color: var(--color-muted);
+}

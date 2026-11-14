@@ -1,0 +1,9 @@
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(76svh, 58rem);
+  aspect-ratio: 16 / 9;
+  background: #202724;
+  object-fit: contain;
+}

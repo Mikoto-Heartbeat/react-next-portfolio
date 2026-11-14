@@ -1,42 +1,86 @@
 .page {
-  padding-block: clamp(3.5rem, 8vw, 7rem);
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: 8.5rem clamp(5rem, 10vw, 9rem);
+  background: #111614;
+}
+
+.page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(53rem, 84vh);
+  background:
+    linear-gradient(90deg, rgb(17 22 20 / 72%), rgb(17 22 20 / 55%)),
+    linear-gradient(0deg, #111614, transparent 55%),
+    url("/images/hero-fog.svg") center / cover;
+  content: "";
 }
 
 .header {
-  max-width: 55rem;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  max-width: 57rem;
+  padding-top: clamp(3rem, 7vw, 6rem);
 }
 
 .eyebrow {
-  margin: 0 0 1rem;
-  color: var(--color-accent-dark);
-  font-size: 0.65rem;
-  font-weight: 800;
+  margin: 0;
+  color: var(--color-warm);
+  font-size: 0.62rem;
+  font-weight: 700;
   letter-spacing: 0.2em;
 }
 
 .header h1 {
-  margin: 0;
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  letter-spacing: -0.08em;
-  line-height: 1.08;
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 11vw, 9rem);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 1.2;
 }
 
-.header p {
-  margin: 1.5rem 0 0;
-  color: var(--color-muted);
-  font-size: 1rem;
+.header > p:last-child {
+  max-width: 37rem;
+  margin: 0.7rem 0 0;
+  color: rgb(242 238 229 / 80%);
+  font-size: 0.88rem;
 }
 
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
-  margin-top: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 64rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .page {
+    padding-top: 6rem;
+  }
+
+  .page::before {
+    height: 40rem;
+    background-position: 58% center;
+  }
+
+  .header {
+    padding-top: 4rem;
+  }
+
+  .header h1 {
+    font-size: clamp(3.5rem, 15vw, 6.5rem);
+  }
+}
+
+@media (max-width: 38rem) {
   .list {
     grid-template-columns: 1fr;
   }

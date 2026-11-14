@@ -6,7 +6,11 @@ export const profile = {
   role: "Microsoftのシステムエンジニアを目指す学生",
   introduction:
     "企業プロジェクト、学校行事など積極的に参加し、技術と経験を吸収します。",
-  heroMedia: null as HeroMedia | null,
+  heroMedia: {
+    type: "image",
+    src: "/images/hero-fog.svg",
+    alt: "霧の山並みと湖の風景",
+  } as HeroMedia,
   location: "京都",
   skills: ["HTML", "CSS", "JavaScript", "Python", "Xd"],
   learningGoals: [

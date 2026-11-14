@@ -6,4 +6,12 @@ export type Thumbnail = {
 
 export type HeroMedia =
   | { type: "image"; src: string; alt: string }
-  | { type: "video"; src: string; poster?: string; title: string };
+  | {
+      type: "video";
+      src: string;
+      mobileSrc?: string;
+      poster: string;
+      title: string;
+    };
+
+export type VideoAsset = { url: string };

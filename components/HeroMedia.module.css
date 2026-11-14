@@ -1,120 +1,104 @@
-.frame {
-  position: relative;
-  min-width: 0;
-  aspect-ratio: 0.92;
+.backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   overflow: hidden;
-  border-radius: 48% 48% 0.5rem 0.5rem;
-  background: #d7cfc0;
+  background: #232a27;
+}
+
+.backdrop::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(14 19 17 / 68%) 0%, rgb(14 19 17 / 33%) 50%, rgb(14 19 17 / 18%) 100%),
+    linear-gradient(0deg, rgb(14 19 17 / 66%) 0%, transparent 38%, rgb(14 19 17 / 22%) 100%);
+  content: "";
+  pointer-events: none;
 }
 
 .image,
-.video {
-  object-fit: cover;
-}
-
-.missingImage {
-  position: absolute;
-  inset: 0;
-}
-
-.videoFrame {
-  aspect-ratio: 4 / 5;
-  border-radius: 0.5rem;
-}
-
+.poster,
 .video {
   width: 100%;
   height: 100%;
-  background: #22231f;
+  object-fit: cover;
+  object-position: center;
 }
 
-.artwork {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  background:
-    radial-gradient(ellipse at 70% 22%, rgb(255 246 220 / 75%), transparent 37%),
-    linear-gradient(145deg, #d9b8a2 2%, #bd7359 46%, #5f6657 100%);
-  color: #f7f1e8;
-  isolation: isolate;
-}
-
-.artwork::before,
-.artwork::after {
+.poster,
+.video {
   position: absolute;
-  z-index: -1;
-  width: 75%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-  content: "";
+  inset: 0;
+  transition: opacity 500ms ease;
 }
 
-.artwork::before {
-  transform: rotate(-24deg) scaleX(0.58);
+.posterReady {
+  opacity: 0;
 }
 
-.artwork::after {
-  width: 110%;
-  border-color: rgb(255 255 255 / 28%);
-  transform: rotate(28deg) scaleY(0.6);
+.video {
+  opacity: 0;
 }
 
-.artworkIndex,
-.artworkCaption,
-.artworkNote {
+.videoReady {
+  opacity: 1;
+}
+
+.motionControl {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
+  right: clamp(1.25rem, 4vw, 4rem);
+  bottom: clamp(1.25rem, 4vw, 3.5rem);
+  display: inline-flex;
+  min-width: 5.5rem;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid rgb(242 238 229 / 50%);
+  border-radius: 999px;
+  background: rgb(14 19 17 / 24%);
+  color: #f2eee5;
+  cursor: pointer;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
+  backdrop-filter: blur(8px);
+  transition: background 180ms ease, border-color 180ms ease;
 }
 
-.artworkIndex {
-  top: 1.25rem;
-  left: 1.25rem;
+.motionControl:hover {
+  border-color: #f2eee5;
+  background: rgb(14 19 17 / 62%);
 }
 
-.artworkCaption {
-  bottom: 1.25rem;
-  left: 1.25rem;
+.motionControl:focus-visible {
+  outline: 2px solid #f2eee5;
+  outline-offset: 4px;
 }
 
-.artworkNote {
-  right: 1.25rem;
-  bottom: 1.25rem;
-  writing-mode: vertical-rl;
+.motionControl > span:first-child {
+  font-size: 0.65rem;
 }
 
-.orbit {
-  position: absolute;
-  width: 30%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(255 255 255 / 68%);
-  border-radius: 50%;
-  animation: drift 12s ease-in-out infinite alternate;
-}
-
-.initial {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(9rem, 24vw, 20rem);
-  font-weight: 400;
-  line-height: 0.85;
-  text-shadow: 0 0.05em 0.25em rgb(52 43 33 / 12%);
-}
-
-@keyframes drift {
-  from {
-    transform: translate(-12%, -8%) scale(0.86);
+@media (max-width: 48rem) {
+  .backdrop::after {
+    background:
+      linear-gradient(90deg, rgb(14 19 17 / 53%) 0%, rgb(14 19 17 / 13%) 100%),
+      linear-gradient(0deg, rgb(14 19 17 / 70%) 0%, transparent 45%, rgb(14 19 17 / 31%) 100%);
   }
 
-  to {
-    transform: translate(12%, 8%) scale(1.08);
+  .image,
+  .poster,
+  .video {
+    object-position: 58% center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit {
-    animation: none;
+  .poster,
+  .video,
+  .motionControl {
+    transition: none;
   }
 }

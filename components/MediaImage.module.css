@@ -4,9 +4,9 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 70% 22%, rgb(255 246 220 / 75%), transparent 37%),
-    linear-gradient(145deg, #d9b8a2 2%, #bd7359 46%, #5f6657 100%);
-  color: #fffaf0;
+    linear-gradient(145deg, rgb(27 36 32 / 80%), rgb(50 59 53 / 91%)),
+    url("/images/hero-fog.svg") center / cover;
+  color: var(--color-ivory);
   padding: 1rem;
   text-align: center;
 }

@@ -13,10 +13,14 @@ export const sampleWorks: Work[] = [
       "制作中に起きた問題と解決方法を記録し、ほかの人が実装内容を確認できるようにすることを目指しました。",
     ],
     thumbnail: {
-      url: "/images/sample-work-01.svg",
+      url: "/images/work-mountain.svg",
       width: 1200,
       height: 675,
     },
+    category: "Web App",
+    year: 2026,
+    sortOrder: 1,
+    mediaType: "image",
   },
   {
     id: "about-me-site",
@@ -30,9 +34,13 @@ export const sampleWorks: Work[] = [
       "GitHub Pagesで公開し、ほかの人がURLから見られるようにしました。",
     ],
     thumbnail: {
-      url: "/images/sample-work-02.svg",
+      url: "/images/work-mist.svg",
       width: 1200,
       height: 675,
     },
+    category: "Portfolio",
+    year: 2025,
+    sortOrder: 2,
+    mediaType: "image",
   },
 ];

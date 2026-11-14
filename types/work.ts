@@ -8,4 +8,10 @@ export type Work = {
   // 初期データは段落配列、CMS移行後はHTML文字列。表示はRichTextBodyが担当します。
   content: string | string[];
   thumbnail?: Thumbnail;
+  category?: string;
+  year?: number;
+  sortOrder?: number;
+  mediaType?: "image" | "video";
+  desktopVideo?: { url: string };
+  mobileVideo?: { url: string };
 };

@@ -22,13 +22,15 @@ export default async function DetailPage({ params }: PageProps) {
   const post = await getPostBySlug(slug);
   if (!post) notFound();
   return (
-    <Container className={styles.page}>
+    <div className={styles.page}>
+      <div className={styles.atmosphere} aria-hidden="true" />
+      <Container>
       <article className={styles.article}>
         <header className={styles.header}>
           <Link className={styles.backLink} href="/blog">
             <span aria-hidden="true">←</span> ブログ一覧へ戻る
           </Link>
-          <p className={styles.eyebrow}>NOTES / JOURNAL</p>
+          <p className={styles.eyebrow}>JOURNAL / NOTES</p>
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
           <h1>{post.title}</h1>
           <p className={styles.description}>{post.description}</p>
@@ -44,6 +46,7 @@ export default async function DetailPage({ params }: PageProps) {
           記事一覧へ戻る <span aria-hidden="true">↗</span>
         </Link>
       </article>
-    </Container>
+      </Container>
+    </div>
   );
 }

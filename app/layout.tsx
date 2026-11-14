@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "Web基礎の授業で制作するポートフォリオサイトです。プロフィール、作品、ブログを掲載しています。",
+    `${profile.name}のポートフォリオ。学びながら制作したWeb作品と、試行錯誤の記録を掲載しています。`,
 };
 
 type RootLayoutProps = {
