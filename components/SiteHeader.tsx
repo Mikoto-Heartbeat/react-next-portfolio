@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
-import { profile } from "@/data/profile";
+import { BRAND_LOGO_SRC } from "@/lib/brand";
 import styles from "./SiteHeader.module.css";
 
 const navigation = [
@@ -15,8 +16,13 @@ export function SiteHeader() {
     <header className={styles.header}>
       <Container className={styles.inner}>
         <Link className={styles.brand} href="/">
-          <span>{profile.name}</span>
-          <small>{profile.subname}</small>
+          <Image
+            src={BRAND_LOGO_SRC}
+            alt="命音テック・オービットロゴ、ホームへ"
+            width={1536}
+            height={1024}
+            sizes="(max-width: 36rem) 6.5rem, 9.5rem"
+          />
         </Link>
         <nav aria-label="メインナビゲーション">
           <ul className={styles.navigation}>

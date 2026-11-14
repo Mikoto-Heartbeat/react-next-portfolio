@@ -1,7 +1,7 @@
 :root {
-  --color-ink: #064139;
-  --color-paper: #558781;
-  --color-mist: #558781;
+  --color-ink: #410633;
+  --color-paper: #875585;
+  --color-mist: #845587;
   --color-stone: #a19888;
   --color-background: var(--color-paper);
   --color-surface: var(--color-mist);

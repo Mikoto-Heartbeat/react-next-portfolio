@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BRAND_LOGO_SRC } from "@/lib/brand";
 import styles from "./InitialLoadingExperience.module.css";
 
-const logoSrc = "/images/orbit-logo.png";
-const revealDelay = 180;
-const fadeDuration = 240;
+const exitDuration = 500;
+const sessionStorageKey = "initial-loading-experience-shown";
 
 type InitialLoadingExperienceProps = {
   children: ReactNode;
@@ -51,53 +51,69 @@ function waitForVisibleContent(): Promise<void> {
       return bounds.top < window.innerHeight && bounds.bottom > 0;
     })
     .map(waitForImage);
-
-  return Promise.all([pageLoaded, fontsLoaded, ...imagesLoaded]).then(() => undefined);
+  return Promise.all([pageLoaded, fontsLoaded, ...imagesLoaded]).then(
+    () => undefined,
+  );
 }
 
 export function InitialLoadingExperience({
   children,
 }: InitialLoadingExperienceProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isBlocking, setIsBlocking] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isBlocking, setIsBlocking] = useState(true);
+  const [isLeaving, setIsLeaving] = useState(false);
+  const shouldShowRef = useRef<boolean | null>(null);
 
   useEffect(() => {
-    let hasShown = false;
-    let isReady = false;
-    let fadeTimer: number | undefined;
-
-    const revealTimer = window.setTimeout(() => {
-      if (!isReady) {
-        hasShown = true;
-        setIsBlocking(true);
-        setIsVisible(true);
+    if (shouldShowRef.current === null) {
+      try {
+        shouldShowRef.current =
+          window.sessionStorage.getItem(sessionStorageKey) !== "true";
+        if (shouldShowRef.current) {
+          window.sessionStorage.setItem(sessionStorageKey, "true");
+        }
+      } catch (error) {
+        console.warn("Could not access session storage for the loading screen.", error);
+        shouldShowRef.current = true;
       }
-    }, revealDelay);
+    }
+
+    if (!shouldShowRef.current) {
+      setIsVisible(false);
+      setIsBlocking(false);
+      return;
+    }
+
+    let exitTimer: number | undefined;
+    let isActive = true;
 
     void waitForVisibleContent().then(() => {
-      isReady = true;
-      window.clearTimeout(revealTimer);
+      if (!isActive) {
+        return;
+      }
 
-      if (hasShown) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (reducedMotion) {
         setIsVisible(false);
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-        if (reducedMotion) {
-          setIsBlocking(false);
-        } else {
-          fadeTimer = window.setTimeout(
-            () => setIsBlocking(false),
-            fadeDuration,
-          );
-        }
+        setIsBlocking(false);
+      } else {
+        setIsLeaving(true);
+        exitTimer = window.setTimeout(
+          () => {
+            setIsVisible(false);
+            setIsBlocking(false);
+          },
+          exitDuration,
+        );
       }
     });
 
     return () => {
-      window.clearTimeout(revealTimer);
-      if (fadeTimer !== undefined) {
-        window.clearTimeout(fadeTimer);
+      isActive = false;
+      if (exitTimer !== undefined) {
+        window.clearTimeout(exitTimer);
       }
     };
   }, []);
@@ -107,20 +123,25 @@ export function InitialLoadingExperience({
       <div
         className={styles.screen}
         data-visible={isVisible}
+        data-leaving={isLeaving}
         aria-hidden={!isVisible}
         inert={!isVisible}
       >
         <div className={styles.logoFrame}>
           <Image
             className={styles.logo}
-            src={logoSrc}
+            src={BRAND_LOGO_SRC}
             alt="命音テック・オービットロゴ"
             width={1536}
             height={1024}
             loading="eager"
           />
         </div>
-        <div className={styles.progressTrack} aria-hidden="true">
+        <div
+          className={styles.progressTrack}
+          role="progressbar"
+          aria-label="ページを読み込んでいます"
+        >
           <span className={styles.progressLine} />
         </div>
         <p className={styles.screenReaderStatus} role="status" aria-live="polite">

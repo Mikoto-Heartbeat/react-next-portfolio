@@ -27,8 +27,20 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <body>
+        <script
+          id="initial-loading-session"
+          dangerouslySetInnerHTML={{
+            __html: `try {
+  if (window.sessionStorage.getItem("initial-loading-experience-shown") === "true") {
+    document.documentElement.dataset.initialLoadingSeen = "true";
+  }
+} catch (error) {
+  console.warn("Could not check the initial loading screen session.", error);
+}`,
+          }}
+        />
         <InitialLoadingExperience>
           <a className="skipLink" href="#main-content">
             本文へ移動
