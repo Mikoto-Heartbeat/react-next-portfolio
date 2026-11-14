@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { profile } from "@/data/profile";
-import styles from "./page.module.css";
+import styles from "@/app/content-pages.module.css";
 
 export const metadata: Metadata = {
   title: "プロフィール",

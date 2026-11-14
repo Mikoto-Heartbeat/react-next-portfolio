@@ -116,7 +116,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   margin-top: 1.15rem;
-  color: var(--color-warm);
+  color: var(--color-stone);
   font-size: 0.62rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -132,7 +132,7 @@
 }
 
 .card h2 a:hover {
-  color: var(--color-warm);
+  color: var(--color-stone);
 }
 
 .description {
@@ -156,7 +156,7 @@
 }
 
 .viewLink:hover {
-  color: var(--color-warm);
+  color: var(--color-stone);
 }
 
 .empty {

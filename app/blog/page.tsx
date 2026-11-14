@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { PostCard } from "@/components/PostCard";
 import { getPosts } from "@/lib/posts";
-import styles from "./page.module.css";
+import styles from "@/app/content-pages.module.css";
 
 export const metadata: Metadata = {
   title: "ブログ",

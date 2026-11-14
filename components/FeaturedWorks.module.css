@@ -14,7 +14,7 @@
 
 .eyebrow {
   margin: 0 0 0.8rem;
-  color: var(--color-warm);
+  color: var(--color-stone);
   font-size: 0.63rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -29,7 +29,7 @@
 }
 
 .section h2 em {
-  color: var(--color-warm);
+  color: var(--color-stone);
   font-family: var(--font-display);
   font-weight: 400;
 }
@@ -50,8 +50,8 @@
 
 .allWorks:hover,
 .projectLink:hover {
-  border-color: var(--color-warm);
-  color: var(--color-warm);
+  border-color: var(--color-stone);
+  color: var(--color-stone);
 }
 
 .showcase {
@@ -143,7 +143,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1rem;
-  color: var(--color-warm);
+  color: var(--color-stone);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -202,8 +202,8 @@
 }
 
 .controls button:hover {
-  border-color: var(--color-warm);
-  background: var(--color-warm);
+  border-color: var(--color-stone);
+  background: var(--color-stone);
   color: var(--color-ink);
 }
 
@@ -211,7 +211,7 @@
 .allWorks:focus-visible,
 .projectLink:focus-visible,
 .visual:focus-visible {
-  outline: 2px solid var(--color-ivory);
+  outline: 2px solid var(--color-paper);
   outline-offset: 5px;
 }
 

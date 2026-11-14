@@ -1,15 +1,13 @@
 :root {
-  --color-ink: #26302b;
-  --color-paper: #f0efe9;
-  --color-mist: #d6dbd5;
+  --color-ink: #064139;
+  --color-paper: #558781;
+  --color-mist: #558781;
   --color-stone: #a19888;
   --color-background: var(--color-paper);
   --color-surface: var(--color-mist);
   --color-text: var(--color-ink);
   --color-muted: color-mix(in srgb, var(--color-ink) 66%, transparent);
   --color-border: color-mix(in srgb, var(--color-ink) 18%, transparent);
-  --color-ivory: var(--color-paper);
-  --color-warm: var(--color-stone);
   --font-display: "Iowan Old Style", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --content-width: 76rem;
   color-scheme: light;

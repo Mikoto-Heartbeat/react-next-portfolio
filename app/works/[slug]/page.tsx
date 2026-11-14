@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
 import { RichTextBody } from "@/components/RichTextBody";
 import { getWorkBySlug } from "@/lib/works";
-import styles from "./page.module.css";
+import styles from "@/app/content-pages.module.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,7 +23,7 @@ export default async function DetailPage({ params }: PageProps) {
   return (
     <Container className={styles.page}>
       <article className={styles.article}>
-        <header className={styles.header}>
+        <header className={styles.articleHeader}>
           <Link className={styles.backLink} href="/works">作品一覧へ戻る</Link>
           <h1>{work.title}</h1>
           <p className={styles.description}>{work.description}</p>

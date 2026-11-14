@@ -6,7 +6,7 @@ import { Container } from "@/components/Container";
 import { RichTextBody } from "@/components/RichTextBody";
 import { formatDate } from "@/lib/format-date";
 import { getPostBySlug } from "@/lib/posts";
-import styles from "./page.module.css";
+import styles from "@/app/content-pages.module.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,9 +24,11 @@ export default async function DetailPage({ params }: PageProps) {
   return (
     <Container className={styles.page}>
       <article className={styles.article}>
-        <header className={styles.header}>
+        <header className={styles.articleHeader}>
           <Link className={styles.backLink} href="/blog">ブログ一覧へ戻る</Link>
-          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <time className={styles.publishedAt} dateTime={post.publishedAt}>
+            {formatDate(post.publishedAt)}
+          </time>
           <h1>{post.title}</h1>
           <p className={styles.description}>{post.description}</p>
           {post.thumbnail ? (

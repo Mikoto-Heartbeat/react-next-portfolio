@@ -36,6 +36,6 @@
 }
 
 .page button:hover {
-  background: var(--color-warm);
+  background: var(--color-stone);
   color: var(--color-background);
 }

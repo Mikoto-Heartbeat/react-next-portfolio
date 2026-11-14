@@ -34,7 +34,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-11-07T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-02.jpg",
+      url: "/images/sample-blog-02.svg",
       width: 1200,
       height: 675,
     },
