@@ -15,6 +15,7 @@ export default async function BlogPage() {
   return (
     <Container className={styles.page}>
       <header className={styles.header}>
+        <p className={styles.eyebrow}>NOTES / 02</p>
         <h1>ブログ</h1>
         <p>
           授業で学んだ内容、制作中に起きた問題、試したことを記録します。

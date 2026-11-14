@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/types/work";
+import { MediaImage } from "./MediaImage";
 import styles from "./ContentListItem.module.css";
 
 type WorkCardProps = {
@@ -21,8 +21,9 @@ export function WorkCard({
     <article className={itemClassName}>
       {work.thumbnail ? (
         <Link className={styles.thumbnailLink} href={`/works/${work.slug}`}>
-          <Image
+          <MediaImage
             className={styles.thumbnail}
+            fallbackClassName={styles.missingThumbnail}
             src={work.thumbnail.url}
             alt={`${work.title}のサムネイル`}
             width={work.thumbnail.width}

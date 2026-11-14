@@ -15,6 +15,7 @@ export default async function WorksPage() {
   return (
     <Container className={styles.page}>
       <header className={styles.header}>
+        <p className={styles.eyebrow}>SELECTED WORKS / 01</p>
         <h1>作品</h1>
         <p>授業や自主学習で制作した作品と、制作中に工夫した点を紹介します。</p>
       </header>

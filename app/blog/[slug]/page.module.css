@@ -1,55 +1,83 @@
 .page {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
 }
 
 .article {
-  width: min(100%, 46rem);
+  width: min(100%, 52rem);
   margin-inline: auto;
 }
 
 .header {
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 2rem;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .backLink {
-  display: inline-block;
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.backLink span {
+  color: var(--color-accent);
+  transition: transform 180ms ease;
+}
+
+.backLink:hover span {
+  transform: translateX(-3px);
+}
+
+.eyebrow {
+  margin: clamp(2.5rem, 7vw, 4.5rem) 0 0;
+  color: var(--color-accent-dark);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
 }
 
 .header time {
   display: block;
-  margin-top: 2.5rem;
+  margin-top: 0.8rem;
   color: var(--color-muted);
-  font-size: 0.8125rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
 }
 
 .header h1 {
-  margin: 0.75rem 0 0;
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  letter-spacing: -0.035em;
-  line-height: 1.25;
+  margin: 1rem 0 0;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  letter-spacing: -0.075em;
+  line-height: 1.2;
 }
 
 .description {
   margin: 1rem 0 0;
   color: var(--color-muted);
-  font-size: 1.025rem;
+  font-size: 1rem;
 }
 
 .thumbnail {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin-top: 2rem;
-  border: 1px solid var(--color-border);
-  background: #f5f5f5;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  border-radius: 0.35rem;
+  background: #e7ddd0;
   object-fit: cover;
 }
 
+.missingThumbnail {
+  aspect-ratio: 16 / 9;
+}
+
 .content {
-  padding-top: 2rem;
-  font-size: 1.025rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  font-size: 1rem;
 }
 
 .content p {
@@ -58,4 +86,25 @@
 
 .content p + p {
   margin-top: 1.5rem;
+}
+
+.bottomLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  color: var(--color-accent-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bottomLink span {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink span {
+    transition: none;
+  }
 }

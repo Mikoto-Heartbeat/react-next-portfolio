@@ -1,15 +1,62 @@
 .footer {
-  border-top: 1px solid var(--color-border);
+  background: var(--color-text);
+  color: var(--color-background);
 }
 
 .inner {
   display: flex;
-  min-height: 5rem;
+  min-height: 7rem;
   align-items: center;
-  color: var(--color-muted);
-  font-size: 0.875rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: grid;
+  gap: 0.3rem;
+  text-decoration: none;
+}
+
+.brand span:first-child {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.brand span:last-child {
+  color: rgb(244 240 232 / 58%);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
 }
 
 .inner p {
   margin: 0;
+  color: rgb(244 240 232 / 70%);
+  font-size: 0.8rem;
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-background);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.copyright {
+  border-top: 1px solid rgb(244 240 232 / 18%);
+  padding-block: 0.8rem;
+  color: rgb(244 240 232 / 54%);
+  font-size: 0.65rem;
+}
+
+@media (max-width: 40rem) {
+  .inner {
+    min-height: 6rem;
+  }
+
+  .inner p {
+    display: none;
+  }
 }

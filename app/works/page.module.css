@@ -1,24 +1,43 @@
 .page {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
 }
 
 .header {
-  max-width: 42rem;
+  max-width: 55rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-accent-dark);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
 }
 
 .header h1 {
   margin: 0;
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: -0.08em;
+  line-height: 1.08;
 }
 
 .header p {
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
   color: var(--color-muted);
-  font-size: 1.025rem;
+  font-size: 1rem;
 }
 
 .list {
-  margin-top: clamp(3rem, 8vw, 5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (max-width: 40rem) {
+  .list {
+    grid-template-columns: 1fr;
+  }
 }

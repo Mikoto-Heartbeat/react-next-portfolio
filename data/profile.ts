@@ -1,9 +1,12 @@
+import type { HeroMedia } from "@/types/media";
+
 export const profile = {
   name: "中村 命音",
   subname: "Nakamura Mikoto",
   role: "Microsoftのシステムエンジニアを目指す学生",
   introduction:
     "企業プロジェクト、学校行事など積極的に参加し、技術と経験を吸収します。",
+  heroMedia: null as HeroMedia | null,
   location: "京都",
   skills: ["HTML", "CSS", "JavaScript", "Python", "Xd"],
   learningGoals: [

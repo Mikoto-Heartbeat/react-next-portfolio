@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/lib/format-date";
 import type { Post } from "@/types/post";
+import { MediaImage } from "./MediaImage";
 import styles from "./ContentListItem.module.css";
 
 type PostCardProps = {
@@ -22,8 +22,9 @@ export function PostCard({
     <article className={itemClassName}>
       {post.thumbnail ? (
         <Link className={styles.thumbnailLink} href={`/blog/${post.slug}`}>
-          <Image
+          <MediaImage
             className={styles.thumbnail}
+            fallbackClassName={styles.missingThumbnail}
             src={post.thumbnail.url}
             alt={`${post.title}のサムネイル`}
             width={post.thumbnail.width}

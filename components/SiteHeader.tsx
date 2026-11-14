@@ -15,13 +15,22 @@ export function SiteHeader() {
     <header className={styles.header}>
       <Container className={styles.inner}>
         <Link className={styles.brand} href="/">
-          {profile.name}
+          <span className={styles.brandMark} aria-hidden="true">
+            M.
+          </span>
+          <span className={styles.brandText}>
+            <strong>{profile.name}</strong>
+            <span>PORTFOLIO / 2026</span>
+          </span>
         </Link>
         <nav aria-label="メインナビゲーション">
           <ul className={styles.navigation}>
-            {navigation.map((item) => (
+            {navigation.map((item, index) => (
               <li key={item.href}>
                 <Link className={styles.navigationLink} href={item.href}>
+                  <span className={styles.navigationNumber}>
+                    0{index + 1}
+                  </span>
                   {item.label}
                 </Link>
               </li>

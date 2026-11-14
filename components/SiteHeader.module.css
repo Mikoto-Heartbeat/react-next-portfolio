@@ -1,56 +1,120 @@
 .header {
-  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid rgb(41 42 37 / 12%);
+  background: rgb(244 240 232 / 92%);
+  backdrop-filter: blur(16px);
 }
 
 .inner {
   display: flex;
-  min-height: 4.5rem;
+  min-height: 5.5rem;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.brand:hover {
-  text-decoration: underline;
+.brandMark {
+  display: grid;
+  width: 2.4rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.brandText {
+  display: grid;
+  line-height: 1.25;
+}
+
+.brandText strong {
+  font-size: 0.9rem;
+}
+
+.brandText span {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
 }
 
 .navigation {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.25rem;
+  gap: clamp(0.75rem, 2.2vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .navigationLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 180ms ease;
 }
 
 .navigationLink:hover {
-  color: var(--color-text);
-  text-decoration: underline;
+  color: var(--color-accent-dark);
 }
 
-@media (max-width: 36rem) {
+.navigationNumber {
+  color: var(--color-accent-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 42rem) {
   .inner {
-    min-height: auto;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-block: 1rem;
+    min-height: 4.75rem;
+    gap: 1rem;
   }
 
   .navigation {
-    justify-content: flex-start;
+    gap: 0.85rem;
+    overflow-x: auto;
+  }
+
+  .navigationLink {
+    font-size: 0.75rem;
+  }
+
+  .navigationNumber {
+    display: none;
+  }
+}
+
+@media (max-width: 27rem) {
+  .brandText span {
+    display: none;
+  }
+
+  .brandText strong {
+    max-width: 7em;
+    font-size: 0.8rem;
+  }
+
+  .navigation {
+    gap: 0.7rem;
   }
 }

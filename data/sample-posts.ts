@@ -4,7 +4,7 @@ export const samplePosts: Post[] = [
   {
     id: "future-plan",
     slug: "future-plan",
-    title: "素早く日記を毎日書けるようになるアプリ開発",
+    title: "日記を手軽に毎日書けるようになるアプリを開発する",
     description:
       "日記を書きたくても、毎度３日坊主で終わってしまうジレンマから脱したいという僕自身の悩みから生まれた個人企画。",
     content: [
@@ -14,9 +14,9 @@ export const samplePosts: Post[] = [
       "3つ目は、朝の機能、夜の機能ともに、記入が完了するまで他の作業を行えなくなるというルール機能を搭載していることです。",
       "ポイントは日記を３日坊主で終わらせない。絶対に継続させることです。便利機能と完了ルールを掛け算することで継続のレールを構築しています。"
     ],
-    publishedAt: "2026-11-2T00:00:00.000Z",
+    publishedAt: "2026-11-02T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-03.svg",
+      url: "/images/sample-blog-01.svg",
       width: 1200,
       height: 675,
     },
@@ -34,7 +34,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-11-07T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-01.svg",
+      url: "/images/sample-blog-02.svg",
       width: 1200,
       height: 675,
     },
@@ -52,7 +52,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-10-31T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-02.svg",
+      url: "/images/sample-blog-03.svg",
       width: 1200,
       height: 675,
     },

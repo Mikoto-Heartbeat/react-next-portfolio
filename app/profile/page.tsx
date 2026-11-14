@@ -12,13 +12,14 @@ export default function ProfilePage() {
   return (
     <Container className={styles.page}>
       <header className={styles.header}>
+        <p className={styles.eyebrow}>ABOUT / 01</p>
         <h1>プロフィール</h1>
         <p>{profile.introduction}</p>
       </header>
 
       <div className={styles.sections}>
         <section className={styles.section}>
-          <h2>基本情報</h2>
+          <h2><span>01</span> 基本情報</h2>
           <dl className={styles.definitionList}>
             <div>
               <dt>名前</dt>
@@ -36,7 +37,7 @@ export default function ProfilePage() {
         </section>
 
         <section className={styles.section}>
-          <h2>学習中の技術</h2>
+          <h2><span>02</span> 学習中の技術</h2>
           <ul className={styles.simpleList}>
             {profile.skills.map((skill) => (
               <li key={skill}>{skill}</li>
@@ -45,7 +46,7 @@ export default function ProfilePage() {
         </section>
 
         <section className={styles.section}>
-          <h2>今後の目標</h2>
+          <h2><span>03</span> 今後の目標</h2>
           <ul className={styles.simpleList}>
             {profile.learningGoals.map((goal) => (
               <li key={goal}>{goal}</li>
@@ -54,7 +55,7 @@ export default function ProfilePage() {
         </section>
 
         <section className={styles.section}>
-          <h2>リンク</h2>
+          <h2><span>04</span> リンク</h2>
           <ul className={styles.linkList}>
             {profile.links.map((link) => (
               <li key={link.label}>
