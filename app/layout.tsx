@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { InitialLoadingExperience } from "@/components/InitialLoadingExperience";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { profile } from "@/data/profile";
@@ -28,14 +29,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ja">
       <body>
-        <a className="skipLink" href="#main-content">
-          本文へ移動
-        </a>
-        <div className="siteFrame">
+        <InitialLoadingExperience>
+          <a className="skipLink" href="#main-content">
+            本文へ移動
+          </a>
           <SiteHeader />
           <main id="main-content">{children}</main>
           <SiteFooter />
-        </div>
+        </InitialLoadingExperience>
       </body>
     </html>
   );

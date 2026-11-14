@@ -25,16 +25,13 @@ html {
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family:
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
-  font-size: 1rem;
-  line-height: 1.9;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  background-color: #ffbbf747;
+  background-image: url("../public/images/hero-landscape.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: overlay;
+  height:100vh;
 }
 
 h1,
