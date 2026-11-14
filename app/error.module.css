@@ -36,5 +36,6 @@
 }
 
 .page button:hover {
-  background: #f3f3f3;
+  background: var(--color-warm);
+  color: var(--color-background);
 }

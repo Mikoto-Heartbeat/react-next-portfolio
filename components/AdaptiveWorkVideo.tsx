@@ -51,7 +51,7 @@ export function AdaptiveWorkVideo({ desktopSrc, mobileSrc, poster, title }: Adap
       controls
       playsInline
       preload="none"
-      poster={poster ?? "/images/hero-fog.svg"}
+      poster={poster ?? "/images/hero-landscape.jpg"}
       aria-label={title}
     >
       お使いのブラウザーでは動画を再生できません。

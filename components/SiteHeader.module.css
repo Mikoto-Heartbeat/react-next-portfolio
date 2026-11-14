@@ -17,7 +17,7 @@
   display: flex;
   min-height: 5.75rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 2rem;
 }
 
@@ -40,6 +40,24 @@
   color: rgb(242 238 229 / 65%);
   font-size: 0.51rem;
   letter-spacing: 0.23em;
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-left: auto;
+}
+
+.topNav a {
+  color: rgb(242 238 229 / 88%);
+  font-family: var(--font-display);
+  font-size: 0.77rem;
+  transition: color 180ms ease;
+}
+
+.topNav a:hover {
+  color: var(--color-warm);
 }
 
 .menuTrigger {
@@ -111,11 +129,14 @@
 .menuBackdrop {
   position: fixed;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgb(13 18 16 / 90%), rgb(13 18 16 / 82%) 42%, rgb(13 18 16 / 70%)),
-    linear-gradient(0deg, rgb(13 18 16 / 58%), transparent 70%),
-    url("/images/hero-fog.svg") center / cover;
-  transform: scale(1.025);
+  background: url("/images/hero-landscape.jpg") center / cover;
+}
+
+.menuBackdrop::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(17 22 20 / 76%);
+  content: "";
 }
 
 .menuContent {
@@ -147,8 +168,9 @@
 }
 
 .menuStatement {
+  max-width: 26rem;
   margin: 1.35rem 0;
-  font-size: clamp(2.15rem, 4.5vw, 4.2rem);
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
   font-weight: 400;
   letter-spacing: -0.06em;
   line-height: 1.45;
@@ -184,7 +206,7 @@
 .menuLink:hover,
 .menuLink:focus-visible {
   padding-inline: 0.55rem;
-  color: #e8d0bc;
+  color: var(--color-warm);
 }
 
 .menuIndex {
@@ -255,6 +277,10 @@
 @media (max-width: 48rem) {
   .inner {
     min-height: 4.8rem;
+  }
+
+  .topNav {
+    display: none;
   }
 
   .brandName {

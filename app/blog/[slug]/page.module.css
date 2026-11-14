@@ -12,10 +12,8 @@
   z-index: -1;
   inset: 0 0 auto;
   height: min(52rem, 82vh);
-  background:
-    linear-gradient(90deg, rgb(17 22 20 / 74%), rgb(17 22 20 / 58%)),
-    linear-gradient(0deg, #111614, transparent 60%),
-    url("/images/hero-fog.svg") center / cover;
+  background: url("/images/hero-landscape.jpg") center / cover;
+  opacity: 0.22;
 }
 
 .article {
@@ -43,11 +41,6 @@
 
 .backLink span {
   color: var(--color-warm);
-  transition: transform 180ms ease;
-}
-
-.backLink:hover span {
-  transform: translateX(-3px);
 }
 
 .eyebrow {
@@ -88,7 +81,7 @@
   height: auto;
   aspect-ratio: 16 / 9;
   margin-top: clamp(2rem, 5vw, 3rem);
-  background: #222a26;
+  background: var(--color-surface);
   object-fit: cover;
 }
 
@@ -143,7 +136,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backLink span,
   .backLink {
     transition: none;
   }

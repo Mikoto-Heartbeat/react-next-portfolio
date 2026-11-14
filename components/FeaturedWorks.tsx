@@ -32,8 +32,8 @@ export function FeaturedWorks({ works }: FeaturedWorksProps) {
     <section className={styles.section} aria-labelledby="selected-works-title">
       <div className={styles.sectionTop}>
         <div>
-          <p className={styles.eyebrow}>SELECTED WORKS / 01</p>
-          <h2 id="selected-works-title">手を動かして、<em>かたちに。</em></h2>
+          <p className={styles.eyebrow}>WORKS / WEB &amp; APPLICATIONS</p>
+          <h2 id="selected-works-title">制作したWebサイトとアプリ</h2>
         </div>
         <Link className={styles.allWorks} href="/works">
           すべての作品 <span aria-hidden="true">↗</span>

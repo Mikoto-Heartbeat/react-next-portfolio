@@ -9,7 +9,7 @@ type HeroMediaProps = {
   media: HeroMediaConfig | null;
 };
 
-const fallbackPoster = "/images/hero-fog.svg";
+const fallbackPoster = "/images/hero-landscape.jpg";
 
 export function HeroMedia({ media }: HeroMediaProps) {
   const videoRef = useRef<HTMLVideoElement>(null);

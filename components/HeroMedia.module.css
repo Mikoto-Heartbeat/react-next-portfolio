@@ -3,16 +3,14 @@
   z-index: 0;
   inset: 0;
   overflow: hidden;
-  background: #232a27;
+  background: var(--color-surface);
 }
 
 .backdrop::after {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgb(14 19 17 / 68%) 0%, rgb(14 19 17 / 33%) 50%, rgb(14 19 17 / 18%) 100%),
-    linear-gradient(0deg, rgb(14 19 17 / 66%) 0%, transparent 38%, rgb(14 19 17 / 22%) 100%);
+  background: rgb(17 22 20 / 30%);
   content: "";
   pointer-events: none;
 }
@@ -48,18 +46,18 @@
 .motionControl {
   position: absolute;
   z-index: 3;
+  top: 6.25rem;
   right: clamp(1.25rem, 4vw, 4rem);
-  bottom: clamp(1.25rem, 4vw, 3.5rem);
   display: inline-flex;
   min-width: 5.5rem;
-  min-height: 2.7rem;
+  min-height: 2.3rem;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   border: 1px solid rgb(242 238 229 / 50%);
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgb(14 19 17 / 24%);
-  color: #f2eee5;
+  color: var(--color-ivory);
   cursor: pointer;
   font-size: 0.62rem;
   letter-spacing: 0.13em;
@@ -68,12 +66,12 @@
 }
 
 .motionControl:hover {
-  border-color: #f2eee5;
+  border-color: var(--color-ivory);
   background: rgb(14 19 17 / 62%);
 }
 
 .motionControl:focus-visible {
-  outline: 2px solid #f2eee5;
+  outline: 2px solid var(--color-ivory);
   outline-offset: 4px;
 }
 
@@ -83,15 +81,18 @@
 
 @media (max-width: 48rem) {
   .backdrop::after {
-    background:
-      linear-gradient(90deg, rgb(14 19 17 / 53%) 0%, rgb(14 19 17 / 13%) 100%),
-      linear-gradient(0deg, rgb(14 19 17 / 70%) 0%, transparent 45%, rgb(14 19 17 / 31%) 100%);
+    background: rgb(17 22 20 / 34%);
   }
 
   .image,
   .poster,
   .video {
-    object-position: 58% center;
+    object-position: 62% center;
+  }
+
+  .motionControl {
+    top: 5.4rem;
+    right: 1.25rem;
   }
 }
 

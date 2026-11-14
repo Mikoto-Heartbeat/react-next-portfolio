@@ -12,10 +12,8 @@
   z-index: -1;
   inset: 0 0 auto;
   height: min(55rem, 86vh);
-  background:
-    linear-gradient(90deg, rgb(17 22 20 / 73%), rgb(17 22 20 / 58%)),
-    linear-gradient(0deg, #111614, transparent 58%),
-    url("/images/hero-fog.svg") center / cover;
+  background: url("/images/hero-landscape.jpg") center / cover;
+  opacity: 0.22;
 }
 
 .header {

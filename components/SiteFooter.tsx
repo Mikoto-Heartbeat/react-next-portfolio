@@ -19,7 +19,7 @@ export function SiteFooter() {
           <span className={styles.brandName}>{profile.subname}</span>
           <span className={styles.brandMeta}>PORTFOLIO / {year}</span>
         </Link>
-        <p className={styles.note}>学びを、かたちに。</p>
+        <p className={styles.note}>{profile.role}</p>
         <nav className={styles.footerNav} aria-label="フッターナビゲーション">
           {footerLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
         </nav>

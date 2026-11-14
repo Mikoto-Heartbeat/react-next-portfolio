@@ -13,7 +13,7 @@ export const sampleWorks: Work[] = [
       "制作中に起きた問題と解決方法を記録し、ほかの人が実装内容を確認できるようにすることを目指しました。",
     ],
     thumbnail: {
-      url: "/images/work-mountain.svg",
+      url: "/images/work-mountain.jpg",
       width: 1200,
       height: 675,
     },
@@ -34,7 +34,7 @@ export const sampleWorks: Work[] = [
       "GitHub Pagesで公開し、ほかの人がURLから見られるようにしました。",
     ],
     thumbnail: {
-      url: "/images/work-mist.svg",
+      url: "/images/work-mist.jpg",
       width: 1200,
       height: 675,
     },

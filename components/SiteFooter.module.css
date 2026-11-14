@@ -1,5 +1,5 @@
 .footer {
-  background: #0d1210;
+  background: var(--color-background);
   color: var(--color-ivory);
 }
 

@@ -16,7 +16,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-11-02T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-01.svg",
+      url: "/images/sample-blog-01.jpg",
       width: 1200,
       height: 675,
     },
@@ -34,7 +34,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-11-07T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-02.svg",
+      url: "/images/sample-blog-02.jpg",
       width: 1200,
       height: 675,
     },
@@ -52,7 +52,7 @@ export const samplePosts: Post[] = [
     ],
     publishedAt: "2026-10-31T00:00:00.000Z",
     thumbnail: {
-      url: "/images/sample-blog-03.svg",
+      url: "/images/sample-blog-03.jpg",
       width: 1200,
       height: 675,
     },

@@ -10,6 +10,7 @@ import { getWorks } from "@/lib/works";
 import styles from "./page.module.css";
 
 export default async function HomePage() {
+  const [familyName, givenName] = profile.subname.split(" ");
   const [works, posts, heroMedia] = await Promise.all([
     getWorks(),
     getPosts(),
@@ -21,19 +22,17 @@ export default async function HomePage() {
       <section className={styles.hero} id="home" aria-labelledby="home-title">
         <HeroMedia media={heroMedia} />
         <Container className={styles.heroContent}>
-          <p className={styles.heroEyebrow}>CREATIVE TECHNOLOGY / PORTFOLIO</p>
-          <h1 id="home-title">
-            つくることで、
-            <br />
-            <em>確かめる。</em>
+          <p className={styles.heroEyebrow}>IT STUDENT / PORTFOLIO</p>
+          <h1 id="home-title" aria-label={`${profile.subname} portfolio`}>
+            <span>{familyName}</span>
+            <span>{givenName}</span>
+            <em>Portfolio</em>
           </h1>
-          <p className={styles.heroEnglish}>
-            Ideas become real, one experiment at a time.
-          </p>
+          <p className={styles.heroEnglish}>{profile.name}</p>
           <div className={styles.heroBottom}>
             <div className={styles.heroStatement}>
               <div className={styles.slideCount}>
-                <span>01</span><i /><span>04</span>
+                <span>{profile.role}</span><i /><span>{profile.location}</span>
               </div>
               <p>{profile.introduction}</p>
             </div>
@@ -51,9 +50,9 @@ export default async function HomePage() {
 
       <section className={styles.statementSection} id="about">
         <Container>
-          <p className={styles.sectionEyebrow}>A LITTLE ABOUT ME</p>
+          <p className={styles.sectionEyebrow}>PROFILE</p>
           <div className={styles.statementGrid}>
-            <h2>学びを、<br /><em>かたちにする。</em></h2>
+            <h2>学習内容と、<br /><em>これまでの経験。</em></h2>
             <div className={styles.statementBody}>
               <p className={styles.statementName}>{profile.name} <span>— {profile.subname}</span></p>
               <p className={styles.statementRole}>{profile.role}</p>
@@ -62,7 +61,7 @@ export default async function HomePage() {
                 {profile.skills.map((skill) => <li key={skill}>{skill}</li>)}
               </ul>
               <Link className={styles.textLink} href="/profile">
-                プロフィール <span aria-hidden="true">↗</span>
+                プロフィールを見る <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
@@ -75,8 +74,8 @@ export default async function HomePage() {
         <Container>
           <header className={styles.sectionHeader}>
             <div>
-              <p className={styles.sectionEyebrow}>JOURNAL / 02</p>
-              <h2>考えたこと、<em>記録。</em></h2>
+              <p className={styles.sectionEyebrow}>JOURNAL</p>
+              <h2>学習と制作の記録</h2>
             </div>
             <Link className={styles.textLink} href="/blog">
               すべての記事 <span aria-hidden="true">↗</span>
@@ -92,9 +91,9 @@ export default async function HomePage() {
 
       <section className={styles.contactSection} id="contact">
         <Container className={styles.contactInner}>
-          <p className={styles.sectionEyebrow}>LET&apos;S CONNECT</p>
-          <h2>次のアイデアを、<br /><em>一緒に。</em></h2>
-          <p>学びながらつくる過程を、これからも発信していきます。</p>
+          <p className={styles.sectionEyebrow}>GITHUB</p>
+          <h2>制作物と、<br /><em>学習の記録。</em></h2>
+          <p>GitHubに、制作したWebサイトと学習記録をまとめています。</p>
           <a href={profile.links[0].href} target="_blank" rel="noreferrer">
             GitHubでつながる <span aria-hidden="true">↗</span>
           </a>

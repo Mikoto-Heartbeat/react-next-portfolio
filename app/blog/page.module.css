@@ -3,7 +3,7 @@
   min-height: 100vh;
   overflow: hidden;
   isolation: isolate;
-  padding-block: 8.5rem clamp(5rem, 10vw, 9rem);
+  padding-block: 8.5rem clamp(7.5rem, 10vw, 10rem);
   background: #111614;
 }
 
@@ -12,11 +12,9 @@
   z-index: -1;
   inset: 0 0 auto;
   height: min(53rem, 84vh);
-  background:
-    linear-gradient(90deg, rgb(17 22 20 / 72%), rgb(17 22 20 / 55%)),
-    linear-gradient(0deg, #111614, transparent 55%),
-    url("/images/hero-fog.svg") center / cover;
+  background: url("/images/hero-landscape.jpg") center / cover;
   content: "";
+  opacity: 0.26;
 }
 
 .header {
@@ -50,15 +48,9 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-
-@media (max-width: 64rem) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(3.5rem, 6vw, 5rem);
 }
 
 @media (max-width: 48rem) {

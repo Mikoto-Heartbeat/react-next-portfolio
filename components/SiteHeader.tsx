@@ -80,8 +80,13 @@ export function SiteHeader() {
         <Container className={styles.inner}>
           <Link className={styles.brand} href="/" aria-label={`${profile.name} — Home`}>
             <span className={styles.brandName}>{profile.subname}</span>
-            <span className={styles.brandMeta}>PORTFOLIO / {new Date().getFullYear()}</span>
+            <span className={styles.brandMeta}>IT STUDENT / KYOTO</span>
           </Link>
+          <nav className={styles.topNav} aria-label="メインナビゲーション">
+            {navigation.map((item) => (
+              <Link href={item.href} key={item.href}>{item.label}</Link>
+            ))}
+          </nav>
           <button
             ref={triggerRef}
             className={styles.menuTrigger}
@@ -111,8 +116,8 @@ export function SiteHeader() {
         <Container className={styles.menuContent}>
           <div className={styles.menuIntro}>
             <p className={styles.menuEyebrow}>PORTFOLIO / NAVIGATION</p>
-            <p className={styles.menuStatement}>世界を観察し、<br />小さく形にする。</p>
-            <p className={styles.menuNote}>Ideas become real, one experiment at a time.</p>
+            <p className={styles.menuStatement}>{profile.role}</p>
+            <p className={styles.menuNote}>{profile.introduction}</p>
           </div>
           <nav className={styles.menuNav} aria-label="サイト">
             {navigation.map((item, index) => (
@@ -132,7 +137,7 @@ export function SiteHeader() {
           </nav>
           <div className={styles.menuBottom}>
             <span>{profile.name}</span>
-            <span>KYOTO · JAPAN</span>
+            <span>{profile.location} · JAPAN</span>
           </div>
         </Container>
         <button

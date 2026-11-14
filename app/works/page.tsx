@@ -16,9 +16,9 @@ export default async function WorksPage() {
     <div className={styles.page}>
       <Container>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>SELECTED WORKS / 01</p>
-          <h1>作品と、<em>その過程。</em></h1>
-          <p>授業や自主学習で制作した作品と、制作中に工夫した点を紹介します。</p>
+          <p className={styles.eyebrow}>WORKS / WEB &amp; APPLICATIONS</p>
+          <h1>制作したWebサイトとアプリ</h1>
+          <p>授業や自主学習で制作したものと、実装で工夫した点を紹介します。</p>
         </header>
         <WorksExplorer works={works} />
       </Container>

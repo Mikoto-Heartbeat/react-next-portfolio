@@ -12,11 +12,9 @@
   z-index: -1;
   inset: 0 0 auto;
   height: min(55rem, 85vh);
-  background:
-    linear-gradient(90deg, rgb(17 22 20 / 72%), rgb(17 22 20 / 53%)),
-    linear-gradient(0deg, #111614, transparent 56%),
-    url("/images/hero-fog.svg") center / cover;
+  background: url("/images/hero-landscape.jpg") center / cover;
   content: "";
+  opacity: 0.25;
 }
 
 .header {
@@ -129,7 +127,7 @@
   min-height: 2.6rem;
   align-items: center;
   border: 1px solid rgb(242 238 229 / 31%);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.4rem 1rem;
   color: var(--color-ivory);
   font-size: 0.72rem;
