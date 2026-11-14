@@ -1,188 +1,54 @@
 .page {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-  isolation: isolate;
-  padding-block: 8.5rem 6rem;
-  background: #111614;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
-.atmosphere {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: min(55rem, 86vh);
-  background: url("/images/hero-landscape.jpg") center / cover;
-  opacity: 0.22;
+.article {
+  width: min(100%, 46rem);
+  margin-inline: auto;
 }
 
 .header {
-  max-width: 66rem;
-  padding-top: clamp(2rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2rem;
 }
 
 .backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: rgb(242 238 229 / 78%);
-  font-size: 0.7rem;
-  transition: color 180ms ease;
-}
-
-.backLink:hover {
-  color: var(--color-warm);
-}
-
-.eyebrow {
-  margin: 2.3rem 0 0;
-  color: var(--color-warm);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.19em;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 0.8rem;
-  color: rgb(242 238 229 / 75%);
-  font-size: 0.65rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  display: inline-block;
+  font-size: 0.875rem;
 }
 
 .header h1 {
-  margin: 0.4rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 7.7vw, 7.2rem);
-  font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 1.23;
+  margin: 2.5rem 0 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
 }
 
 .description {
-  max-width: 42rem;
-  margin: 1.1rem 0 0;
-  color: rgb(242 238 229 / 78%);
-  font-size: 0.9rem;
-}
-
-.mediaFrame {
-  margin: clamp(2.4rem, 6vw, 5rem) 0 0;
-  background: #202724;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: 1.025rem;
 }
 
 .thumbnail {
   width: 100%;
-  max-height: min(76svh, 58rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 2rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   object-fit: cover;
 }
 
-.missingThumbnail {
-  display: grid;
-  min-height: 24rem;
-  place-items: center;
-  background: #202724;
-  color: var(--color-muted);
-}
-
-.mediaFrame figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--color-border);
-  padding: 0.7rem 0;
-  color: var(--color-muted);
-  font-size: 0.59rem;
-  letter-spacing: 0.17em;
-}
-
 .content {
-  max-width: 48rem;
-  margin: clamp(3rem, 8vw, 7rem) auto 0;
+  padding-top: 2rem;
+  font-size: 1.025rem;
 }
 
-.contentLabel {
-  margin: 0 0 1.5rem;
-  color: var(--color-warm);
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+.content p {
+  margin: 0;
 }
 
-.projectNavigation {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: clamp(4rem, 9vw, 7rem);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.projectNavLink {
-  display: grid;
-  min-height: 7rem;
-  align-content: center;
-  gap: 0.45rem;
-  padding: 1rem 0;
-  transition: color 180ms ease;
-}
-
-.projectNavLink:hover {
-  color: var(--color-warm);
-}
-
-.projectNavLabel {
-  color: var(--color-muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-}
-
-.projectNavTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
-}
-
-.nextLink {
-  text-align: right;
-}
-
-.backLink:focus-visible,
-.projectNavLink:focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: 5px;
-}
-
-@media (max-width: 48rem) {
-  .page {
-    padding-top: 6.25rem;
-  }
-
-  .atmosphere {
-    height: 40rem;
-    background-position: 58% center;
-  }
-
-  .header {
-    padding-top: 3rem;
-  }
-
-  .eyebrow {
-    margin-top: 1.6rem;
-  }
-
-  .header h1 {
-    font-size: clamp(2.8rem, 11vw, 5rem);
-    line-height: 1.34;
-  }
-
-  .description {
-    font-size: 0.82rem;
-  }
-
-  .projectNavigation {
-    gap: 0.6rem;
-  }
+.content p + p {
+  margin-top: 1.5rem;
 }

@@ -1,72 +1,24 @@
 .page {
-  position: relative;
-  min-height: 100vh;
-  overflow: hidden;
-  padding-block: 8.5rem clamp(7.5rem, 10vw, 10rem);
-  background: #111614;
-  isolation: isolate;
-}
-
-.page::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: min(54rem, 86vh);
-  background: url("/images/hero-landscape.jpg") center / cover;
-  content: "";
-  opacity: 0.25;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
 .header {
-  max-width: 57rem;
-  padding-top: clamp(3.3rem, 8vw, 7rem);
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--color-warm);
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  max-width: 42rem;
 }
 
 .header h1 {
-  margin: 0.9rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(3.4rem, 8vw, 7.7rem);
-  font-weight: 400;
-  letter-spacing: -0.075em;
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  letter-spacing: -0.035em;
   line-height: 1.2;
 }
 
-.header h1 em {
-  color: var(--color-warm);
-  font-weight: 400;
+.header p {
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 1.025rem;
 }
 
-.header > p:last-child {
-  max-width: 33rem;
-  margin: 1rem 0 0;
-  color: rgb(242 238 229 / 78%);
-  font-size: 0.87rem;
-}
-
-@media (max-width: 48rem) {
-  .page {
-    padding-top: 6rem;
-  }
-
-  .page::before {
-    height: 38rem;
-    background-position: 58% center;
-  }
-
-  .header {
-    padding-top: 4rem;
-  }
-
-  .header h1 {
-    font-size: clamp(3rem, 12vw, 5.5rem);
-    line-height: 1.35;
-  }
+.list {
+  margin-top: clamp(3rem, 8vw, 5rem);
 }

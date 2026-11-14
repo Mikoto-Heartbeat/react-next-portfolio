@@ -1,105 +1,18 @@
 .backdrop {
   position: absolute;
-  z-index: 0;
   inset: 0;
   overflow: hidden;
-  background: var(--color-surface);
-}
-
-.backdrop::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: rgb(17 22 20 / 30%);
-  content: "";
-  pointer-events: none;
+  background: var(--color-ink);
 }
 
 .image,
-.poster,
 .video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 54%;
 }
 
-.poster,
-.video {
-  position: absolute;
-  inset: 0;
-  transition: opacity 500ms ease;
-}
-
-.posterReady {
-  opacity: 0;
-}
-
-.video {
-  opacity: 0;
-}
-
-.videoReady {
-  opacity: 1;
-}
-
-.motionControl {
-  position: absolute;
-  z-index: 3;
-  top: 6.25rem;
-  right: clamp(1.25rem, 4vw, 4rem);
-  display: inline-flex;
-  min-width: 5.5rem;
-  min-height: 2.3rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  border: 1px solid rgb(242 238 229 / 50%);
-  border-radius: 4px;
-  background: rgb(14 19 17 / 24%);
-  color: var(--color-ivory);
-  cursor: pointer;
-  font-size: 0.62rem;
-  letter-spacing: 0.13em;
-  backdrop-filter: blur(8px);
-  transition: background 180ms ease, border-color 180ms ease;
-}
-
-.motionControl:hover {
-  border-color: var(--color-ivory);
-  background: rgb(14 19 17 / 62%);
-}
-
-.motionControl:focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: 4px;
-}
-
-.motionControl > span:first-child {
-  font-size: 0.65rem;
-}
-
-@media (max-width: 48rem) {
-  .backdrop::after {
-    background: rgb(17 22 20 / 34%);
-  }
-
-  .image,
-  .poster,
-  .video {
-    object-position: 62% center;
-  }
-
-  .motionControl {
-    top: 5.4rem;
-    right: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .poster,
-  .video,
-  .motionControl {
-    transition: none;
-  }
+.image {
+  filter: saturate(0.72);
 }

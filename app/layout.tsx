@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    `${profile.name}のポートフォリオ。学びながら制作したWeb作品と、試行錯誤の記録を掲載しています。`,
+    "中村命音のポートフォリオ。Webサイトやアプリの制作物、学習と制作の記録を掲載しています。",
 };
 
 type RootLayoutProps = {
@@ -26,7 +26,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ja" data-scroll-behavior="smooth">
+    <html lang="ja">
       <body>
         <a className="skipLink" href="#main-content">
           本文へ移動

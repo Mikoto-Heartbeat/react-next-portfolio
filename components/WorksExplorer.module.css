@@ -12,11 +12,11 @@
 
 .filter {
   min-height: 2.45rem;
-  border: 1px solid rgb(242 238 229 / 29%);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 29%, transparent);
   border-radius: 4px;
   background: transparent;
   padding: 0.35rem 1rem;
-  color: rgb(242 238 229 / 75%);
+  color: color-mix(in srgb, var(--color-ink) 75%, transparent);
   cursor: pointer;
   font-size: 0.7rem;
   letter-spacing: 0.06em;
@@ -25,9 +25,9 @@
 
 .filter:hover,
 .selected {
-  border-color: var(--color-ivory);
-  background: var(--color-ivory);
-  color: var(--color-background);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .resultCount {
@@ -59,7 +59,7 @@
 .visual::after {
   position: absolute;
   inset: 0;
-  background: rgb(17 22 20 / 15%);
+  background: color-mix(in srgb, var(--color-ink) 15%, transparent);
   content: "";
   pointer-events: none;
 }
@@ -94,7 +94,7 @@
   position: absolute;
   z-index: 1;
   bottom: 1rem;
-  color: var(--color-ivory);
+  color: var(--color-paper);
   font-family: var(--font-display);
   font-size: 0.68rem;
   letter-spacing: 0.13em;
@@ -148,7 +148,7 @@
   align-items: center;
   gap: 0.7rem;
   margin-top: 0.9rem;
-  color: var(--color-ivory);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-size: 0.66rem;
   letter-spacing: 0.15em;
@@ -169,7 +169,7 @@
 .filter:focus-visible,
 .viewLink:focus-visible,
 .card h2 a:focus-visible {
-  outline: 2px solid var(--color-ivory);
+  outline: 2px solid var(--color-text);
   outline-offset: 5px;
 }
 

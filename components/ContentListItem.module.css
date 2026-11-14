@@ -1,59 +1,41 @@
 .item {
-  min-width: 0;
-  overflow: hidden;
-  border-top: 1px solid rgb(242 238 229 / 24%);
-  background: transparent;
-  transition: border-color 180ms ease;
+  display: grid;
+  gap: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.5rem;
 }
 
-.item:hover {
-  border-color: var(--color-warm);
+.item:last-child {
+  border-bottom: 1px solid var(--color-border);
 }
 
 .thumbnailLink {
-  position: relative;
   display: block;
-  overflow: hidden;
-  background: var(--color-surface);
 }
 
 .thumbnail {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
   object-fit: cover;
-  transition: opacity 180ms ease;
-}
-
-.missingThumbnail {
-  aspect-ratio: 4 / 3;
-  font-size: 0.7rem;
-}
-
-.thumbnailLink:hover .thumbnail {
-  opacity: 0.86;
 }
 
 .body {
   min-width: 0;
-  padding: 1rem 1.1rem 1.3rem;
 }
 
 .date {
   display: block;
-  margin-bottom: 0.45rem;
-  color: var(--color-warm);
-  font-family: var(--font-display);
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
@@ -62,34 +44,18 @@
 }
 
 .title a:hover {
-  color: var(--color-warm);
+  text-decoration: underline;
 }
 
 .description {
   margin: 0.5rem 0 0;
   color: var(--color-muted);
-  font-size: 0.77rem;
-  line-height: 1.7;
 }
 
-.item:not(.withThumbnail) .body {
-  padding-top: 1.4rem;
-}
-
-.item a:focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: -4px;
-}
-
-@media (max-width: 40rem) {
-  .body {
-    padding: 0.9rem 0.95rem 1.1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .item,
-  .thumbnail {
-    transition: none;
+@media (min-width: 48rem) {
+  .withThumbnail {
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
   }
 }

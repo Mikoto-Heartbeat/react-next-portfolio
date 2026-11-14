@@ -1,12 +1,12 @@
 .body {
   overflow-wrap: anywhere;
-  color: rgb(242 238 229 / 86%);
+  color: var(--color-text);
   line-height: 1.95;
 }
 
 .body :is(h2, h3, h4) {
   margin-block: 2.3em 0.8em;
-  color: var(--color-ivory);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-weight: 400;
   line-height: 1.45;
@@ -25,7 +25,7 @@
 }
 
 .body a {
-  color: var(--color-warm);
+  color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -55,7 +55,7 @@
 }
 
 .body blockquote {
-  border-left: 1px solid var(--color-warm);
+  border-left: 1px solid var(--color-stone);
   margin-inline: 0;
   padding-left: 1rem;
   color: var(--color-muted);

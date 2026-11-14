@@ -1,114 +1,45 @@
 .footer {
+  border-top: 1px solid var(--color-border);
   background: var(--color-background);
-  color: var(--color-ivory);
 }
 
 .inner {
-  display: grid;
-  min-height: 8rem;
-  grid-template-columns: 1.1fr 1fr 1.4fr auto;
+  display: flex;
+  min-height: 6rem;
   align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.inner p,
+.inner a {
+  margin: 0;
 }
 
 .brand {
-  display: grid;
-  justify-self: start;
-  gap: 0.15rem;
-}
-
-.brandName {
+  color: var(--color-text);
   font-family: var(--font-display);
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1rem;
 }
 
-.brandMeta {
-  color: rgb(242 238 229 / 56%);
-  font-size: 0.5rem;
-  letter-spacing: 0.2em;
+.inner > a:last-child {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.2rem;
+  transition: border-color 180ms ease, color 180ms ease;
 }
 
-.note {
-  margin: 0;
-  color: rgb(242 238 229 / 72%);
-  font-size: 0.75rem;
+.inner > a:last-child:hover {
+  border-color: var(--color-stone);
+  color: var(--color-stone);
 }
 
-.footerNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.15rem;
-}
-
-.footerNav a,
-.github {
-  color: rgb(242 238 229 / 79%);
-  font-family: var(--font-display);
-  font-size: 0.73rem;
-  transition: color 180ms ease;
-}
-
-.footerNav a:hover,
-.github:hover {
-  color: var(--color-warm);
-}
-
-.github {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  justify-self: end;
-}
-
-.github span {
-  color: var(--color-warm);
-}
-
-.copyright {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid rgb(242 238 229 / 15%);
-  padding-block: 0.8rem;
-  color: rgb(242 238 229 / 51%);
-  font-size: 0.57rem;
-  letter-spacing: 0.12em;
-}
-
-.footer a:focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: 4px;
-}
-
-@media (max-width: 56rem) {
+@media (max-width: 36rem) {
   .inner {
-    grid-template-columns: 1fr 1fr;
-    padding-block: 1.6rem;
-  }
-
-  .footerNav {
-    justify-self: start;
-  }
-
-  .github {
-    justify-self: end;
-  }
-}
-
-@media (max-width: 35rem) {
-  .inner {
-    min-height: 0;
-    gap: 1.1rem;
-  }
-
-  .note {
-    display: none;
-  }
-
-  .footerNav {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    min-height: 5rem;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    padding-block: 1rem;
   }
 }

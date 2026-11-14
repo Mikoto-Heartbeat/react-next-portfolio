@@ -4,6 +4,6 @@
   height: auto;
   max-height: min(76svh, 58rem);
   aspect-ratio: 16 / 9;
-  background: #202724;
+  background: var(--color-ink);
   object-fit: contain;
 }
