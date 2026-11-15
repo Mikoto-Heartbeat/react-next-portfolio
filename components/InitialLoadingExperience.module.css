@@ -1,66 +1,79 @@
+:global(html):has(.screen[data-visible="true"]),
+:global(body):has(.screen[data-visible="true"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .screen {
   position: fixed;
   z-index: 1000;
   inset: 0;
   display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 2.25rem;
+  place-items: center;
+  overflow: hidden;
   background: #101112;
-  pointer-events: none;
-  visibility: hidden;
+  padding: 2rem;
+  touch-action: none;
 }
 
-.screen[data-visible="true"] {
-  pointer-events: auto;
-  visibility: visible;
-}
-
-:global(html[data-initial-loading-seen="true"]) .screen {
-  pointer-events: none;
+.screen[data-visible="false"] {
   visibility: hidden;
+  pointer-events: none;
 }
 
 .screen[data-leaving="true"] {
   pointer-events: none;
-  animation: slide-up 500ms cubic-bezier(0.7, 0, 0.3, 1) both;
+  animation: slide-away-up 680ms cubic-bezier(0.72, 0, 0.28, 1) both;
 }
 
-.logoFrame {
-  position: relative;
-  width: min(88vw, 96svh, 72rem);
-  aspect-ratio: 2.3;
-  overflow: hidden;
+.loaderContent {
+  display: grid;
+  width: min(92vw, 78rem);
+  justify-items: center;
+  gap: clamp(1.35rem, 3vw, 2.4rem);
 }
 
 .logo {
+  display: block;
   width: 100%;
-  height: 100%;
-  filter: brightness(1.4);
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
+  height: auto;
+  max-height: 72svh;
+  mix-blend-mode: screen;
+  animation: logo-arrive 720ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
 }
 
-.screen[data-visible="true"] .logo {
-  animation: logo-reveal 800ms ease-out both;
+.progressRow {
+  display: grid;
+  width: min(32rem, 78vw);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
 }
 
 .progressTrack {
-  position: relative;
-  width: min(10rem, 34vw);
-  height: 1px;
+  height: 2px;
   overflow: hidden;
-  background: rgb(190 193 196 / 18%);
+  background: rgb(241 239 231 / 24%);
 }
 
 .progressLine {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 32%;
+  display: block;
+  width: 100%;
   height: 100%;
-  background: rgb(190 193 196 / 72%);
-  animation: progress-drift 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+  background: #f1efe7;
+  transition: transform 160ms cubic-bezier(0.33, 0, 0.67, 1);
+}
+
+.percentage {
+  min-width: 2ch;
+  color: #f1efe7;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-align: right;
 }
 
 .screenReaderStatus {
@@ -73,52 +86,53 @@
   clip-path: inset(50%);
 }
 
-@keyframes logo-reveal {
+@keyframes logo-arrive {
   from {
     opacity: 0;
+    transform: scale(0.96);
   }
+
   to {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes progress-drift {
-  0% {
-    transform: translateX(-110%);
-  }
-
-  55% {
-    transform: translateX(90%);
-  }
-
-  100% {
-    transform: translateX(310%);
-  }
-}
-
-@keyframes slide-up {
+@keyframes slide-away-up {
   to {
-    transform: translateY(-100%);
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@media (max-width: 36rem) {
+  .screen {
+    padding: 1.25rem;
+  }
+
+  .loaderContent {
+    width: 100%;
+  }
+
+  .logo {
+    max-height: 62svh;
+  }
+
+  .progressRow {
+    width: min(32rem, 84vw);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen {
+  .logo {
+    animation: none;
+  }
+
+  .progressLine {
     transition: none;
   }
 
   .screen[data-leaving="true"] {
     animation: none;
-    transform: translateY(-100%);
-  }
-
-  .screen[data-visible="true"] .logo {
-    animation: none;
-    opacity: 1;
-  }
-
-  .progressLine {
-    animation: none;
-    transform: none;
+    transform: translate3d(0, -100%, 0);
   }
 }

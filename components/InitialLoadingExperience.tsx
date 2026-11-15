@@ -1,21 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { BRAND_LOGO_SRC } from "@/lib/brand";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./InitialLoadingExperience.module.css";
 
-const exitDuration = 500;
-const sessionStorageKey = "initial-loading-experience-shown";
+const exitDuration = 680;
+const minimumLoadingDuration = 1850;
+const completePause = 220;
 
 type InitialLoadingExperienceProps = {
   children: ReactNode;
 };
 
 function waitForImage(image: HTMLImageElement): Promise<void> {
-  if (image.complete) {
-    return Promise.resolve();
-  }
+  if (image.complete) return Promise.resolve();
 
   return new Promise((resolve) => {
     const finish = () => {
@@ -27,9 +25,7 @@ function waitForImage(image: HTMLImageElement): Promise<void> {
     image.addEventListener("load", finish, { once: true });
     image.addEventListener("error", finish, { once: true });
 
-    if (image.complete) {
-      finish();
-    }
+    if (image.complete) finish();
   });
 }
 
@@ -40,83 +36,114 @@ function waitForVisibleContent(): Promise<void> {
       : new Promise<void>((resolve) => {
           window.addEventListener("load", () => resolve(), { once: true });
         });
+
   const fontsLoaded = document.fonts?.ready ?? Promise.resolve();
   const imagesLoaded = Array.from(document.images)
     .filter((image) => {
-      if (image.loading !== "lazy") {
-        return true;
-      }
-
+      if (image.loading !== "lazy") return true;
       const bounds = image.getBoundingClientRect();
       return bounds.top < window.innerHeight && bounds.bottom > 0;
     })
     .map(waitForImage);
+
   return Promise.all([pageLoaded, fontsLoaded, ...imagesLoaded]).then(
     () => undefined,
   );
 }
 
+function wait(duration: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, duration));
+}
+
+function progressAt(elapsed: number): number {
+  if (elapsed < 340) {
+    const t = elapsed / 340;
+    return 56 * (1 - (1 - t) ** 3);
+  }
+  if (elapsed < 600) return 56;
+  if (elapsed < 1450) {
+    const t = (elapsed - 600) / 850;
+    return 56 + 27 * t ** 1.45;
+  }
+  if (elapsed < 1640) return 83;
+  if (elapsed < 1930) {
+    const t = (elapsed - 1640) / 290;
+    return 83 + 12 * (1 - (1 - t) ** 3);
+  }
+  return 95;
+}
+
 export function InitialLoadingExperience({
   children,
 }: InitialLoadingExperienceProps) {
+  const [progress, setProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   const [isBlocking, setIsBlocking] = useState(true);
   const [isLeaving, setIsLeaving] = useState(false);
-  const shouldShowRef = useRef<boolean | null>(null);
 
   useEffect(() => {
-    if (shouldShowRef.current === null) {
-      try {
-        shouldShowRef.current =
-          window.sessionStorage.getItem(sessionStorageKey) !== "true";
-        if (shouldShowRef.current) {
-          window.sessionStorage.setItem(sessionStorageKey, "true");
-        }
-      } catch (error) {
-        console.warn("Could not access session storage for the loading screen.", error);
-        shouldShowRef.current = true;
+    let active = true;
+    let frameId = 0;
+    let exitTimer = 0;
+    const startedAt = performance.now();
+    let lastProgress = -1;
+
+    const updateProgress = (now: number) => {
+      if (!active) return;
+      const nextProgress = Math.floor(progressAt(now - startedAt));
+      if (nextProgress !== lastProgress) {
+        lastProgress = nextProgress;
+        setProgress(nextProgress);
       }
-    }
-
-    if (!shouldShowRef.current) {
-      setIsVisible(false);
-      setIsBlocking(false);
-      return;
-    }
-
-    let exitTimer: number | undefined;
-    let isActive = true;
-
-    void waitForVisibleContent().then(() => {
-      if (!isActive) {
-        return;
+      if (now - startedAt < 1930) {
+        frameId = window.requestAnimationFrame(updateProgress);
       }
+    };
+
+    frameId = window.requestAnimationFrame(updateProgress);
+
+    const finishLoading = async () => {
+      await Promise.all([
+        waitForVisibleContent(),
+        wait(minimumLoadingDuration),
+      ]);
+      if (!active) return;
+
+      window.cancelAnimationFrame(frameId);
+      setProgress(100);
+      await wait(completePause);
+      if (!active) return;
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
+
       if (reducedMotion) {
         setIsVisible(false);
         setIsBlocking(false);
-      } else {
-        setIsLeaving(true);
-        exitTimer = window.setTimeout(
-          () => {
-            setIsVisible(false);
-            setIsBlocking(false);
-          },
-          exitDuration,
-        );
+        return;
       }
-    });
+
+      setIsLeaving(true);
+      exitTimer = window.setTimeout(() => {
+        if (!active) return;
+        setIsVisible(false);
+        setIsBlocking(false);
+      }, exitDuration);
+    };
+
+    void finishLoading();
 
     return () => {
-      isActive = false;
-      if (exitTimer !== undefined) {
-        window.clearTimeout(exitTimer);
-      }
+      active = false;
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(exitTimer);
     };
   }, []);
+
+  const progressStyle = {
+    "--progress": progress / 100,
+  } as CSSProperties;
 
   return (
     <>
@@ -127,32 +154,41 @@ export function InitialLoadingExperience({
         aria-hidden={!isVisible}
         inert={!isVisible}
       >
-        <div className={styles.logoFrame}>
+        <div className={styles.loaderContent}>
           <Image
             className={styles.logo}
-            src={BRAND_LOGO_SRC}
-            alt="命音テック・オービットロゴ"
+            src="/images/mikoto-logo.png"
+            alt="命音のロゴ"
             width={1536}
             height={1024}
-            loading="eager"
+            sizes="(max-width: 48rem) 90vw, 78vw"
+            preload
           />
+          <div className={styles.progressRow}>
+            <div
+              className={styles.progressTrack}
+              role="progressbar"
+              aria-label="ページを読み込んでいます"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+              style={progressStyle}
+            >
+              <span className={styles.progressLine} />
+            </div>
+            <span className={styles.percentage} aria-hidden="true">
+              {String(progress).padStart(2, "0")}
+            </span>
+          </div>
+          <p className={styles.screenReaderStatus} role="status" aria-live="polite">
+            {progress === 100
+              ? "読み込みが完了しました。"
+              : `ページを読み込んでいます。${progress}`}
+          </p>
         </div>
-        <div
-          className={styles.progressTrack}
-          role="progressbar"
-          aria-label="ページを読み込んでいます"
-        >
-          <span className={styles.progressLine} />
-        </div>
-        <p className={styles.screenReaderStatus} role="status" aria-live="polite">
-          サイトを読み込んでいます。
-        </p>
       </div>
-      <div
-        className="siteFrame"
-        inert={isBlocking}
-        aria-hidden={isBlocking}
-      >
+
+      <div className="siteFrame" inert={isBlocking} aria-hidden={isBlocking}>
         {children}
       </div>
     </>

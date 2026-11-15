@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "中村命音のポートフォリオ。Webサイトやアプリの制作物、学習と制作の記録を掲載しています。",
+    "AI開発を学ぶ中村命音のポートフォリオ。アプリ制作、企業プロジェクト、学びと試作の記録を掲載しています。",
 };
 
 type RootLayoutProps = {
@@ -27,20 +27,8 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ja" suppressHydrationWarning>
+    <html lang="ja">
       <body>
-        <script
-          id="initial-loading-session"
-          dangerouslySetInnerHTML={{
-            __html: `try {
-  if (window.sessionStorage.getItem("initial-loading-experience-shown") === "true") {
-    document.documentElement.dataset.initialLoadingSeen = "true";
-  }
-} catch (error) {
-  console.warn("Could not check the initial loading screen session.", error);
-}`,
-          }}
-        />
         <InitialLoadingExperience>
           <a className="skipLink" href="#main-content">
             本文へ移動

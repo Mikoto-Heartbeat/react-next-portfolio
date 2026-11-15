@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
-import { BRAND_LOGO_SRC } from "@/lib/brand";
 import styles from "./SiteHeader.module.css";
 
 const navigation = [
@@ -15,14 +14,16 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
-        <Link className={styles.brand} href="/">
+        <Link className={styles.brand} href="/" aria-label="中村命音 ホーム">
           <Image
-            src={BRAND_LOGO_SRC}
-            alt="命音テック・オービットロゴ、ホームへ"
+            className={styles.brandLogo}
+            src="/images/mikoto-logo.png"
+            alt=""
             width={1536}
             height={1024}
-            sizes="(max-width: 36rem) 6.5rem, 9.5rem"
+            sizes="(max-width: 36rem) 6rem, 7rem"
           />
+          <span className={styles.brandName}>MIKOTO NAKAMURA</span>
         </Link>
         <nav aria-label="メインナビゲーション">
           <ul className={styles.navigation}>

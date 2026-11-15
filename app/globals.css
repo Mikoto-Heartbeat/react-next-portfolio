@@ -1,14 +1,18 @@
 :root {
-  --color-ink: #410633;
-  --color-paper: #875585;
-  --color-mist: #845587;
-  --color-stone: #a19888;
+  --color-ink: #20211f;
+  --color-paper: #f1efe7;
+  --color-mist: #dedace;
+  --color-stone: #b83f26;
   --color-background: var(--color-paper);
   --color-surface: var(--color-mist);
   --color-text: var(--color-ink);
-  --color-muted: color-mix(in srgb, var(--color-ink) 66%, transparent);
-  --color-border: color-mix(in srgb, var(--color-ink) 18%, transparent);
-  --font-display: "Iowan Old Style", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --color-muted: #66665f;
+  --color-border: color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --night: #20211f;
+  --paper: #f1efe7;
+  --signal: #b83f26;
+  --dim: #68685f;
+  --font-display: "Arial", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   --content-width: 76rem;
   color-scheme: light;
 }
@@ -25,13 +29,10 @@ html {
 }
 
 body {
-  background-color: #ffbbf747;
-  background-image: url("../public/images/hero-landscape.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background-blend-mode: overlay;
-  height:100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Arial", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -66,7 +67,7 @@ video:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-stone);
   outline-offset: 4px;
 }
 
@@ -103,7 +104,8 @@ button {
 }
 
 ::selection {
-  background: var(--color-mist);
+  background: var(--color-stone);
+  color: var(--color-paper);
 }
 
 @media (prefers-reduced-motion: reduce) {

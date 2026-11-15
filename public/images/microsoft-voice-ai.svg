@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#20211f"/>
+  <rect x="34" y="34" width="1132" height="832" fill="#e9e6dc"/>
+  <path d="M34 126h1132" stroke="#20211f" stroke-width="2"/>
+  <text x="78" y="91" fill="#20211f" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">MICROSOFT / AZURE SPEECH</text>
+  <text x="1120" y="91" fill="#4267ad" font-family="Arial,sans-serif" font-size="13" font-weight="700" text-anchor="end" letter-spacing="3">IDEA STAGE · 01</text>
+
+  <text x="78" y="184" fill="#4267ad" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4">A VOICE AI PROJECT</text>
+  <text x="72" y="280" fill="#20211f" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-4">AIで、誰かを助ける。</text>
+  <text x="80" y="329" fill="#62635e" font-family="Arial,sans-serif" font-size="19" letter-spacing="1">身近な「困った」を見つけるところから。</text>
+
+  <g transform="translate(80 388)">
+    <rect width="1040" height="330" fill="#d8d5ca"/>
+    <path d="M30 165h90m12 0h18m12 0h15m12 0h30m12 0h16m12 0h21m12 0h37m12 0h20m12 0h13m12 0h24m12 0h18m12 0h28m12 0h17m12 0h37m12 0h18m12 0h26m12 0h15m12 0h39m12 0h18m12 0h31m12 0h18m12 0h32m12 0h24m12 0h24m12 0h16m12 0h26m12 0h21m12 0h42m12 0h18m12 0h31m12 0h24m12 0h20" fill="none" stroke="#4267ad" stroke-width="2" opacity=".38"/>
+    <path d="M120 165c18 0 18-63 36-63s18 126 36 126 18-190 36-190 18 254 36 254 18-165 36-165 18 88 36 88 18-45 36-45 18 94 36 94 18-151 36-151 18 110 36 110 18-62 36-62 18 33 36 33 18-96 36-96 18 171 36 171 18-114 36-114 18 66 36 66 18-30 36-30 18 68 36 68 18-103 36-103 18 75 36 75 18-38 36-38 18 54 36 54 18-70 36-70 18 37 36 37h48" fill="none" stroke="#4267ad" stroke-width="4"/>
+    <path d="M120 165c18 0 18-63 36-63s18 126 36 126 18-190 36-190 18 254 36 254 18-165 36-165 18 88 36 88 18-45 36-45 18 94 36 94 18-151 36-151 18 110 36 110 18-62 36-62 18 33 36 33 18-96 36-96 18 171 36 171 18-114 36-114 18 66 36 66 18-30 36-30 18 68 36 68 18-103 36-103 18 75 36 75 18-38 36-38 18 54 36 54 18-70 36-70 18 37 36 37h48" fill="none" stroke="#20211f" stroke-width="1" opacity=".75"/>
+    <circle cx="120" cy="165" r="8" fill="#b83f26"/>
+    <circle cx="920" cy="165" r="8" fill="#b83f26"/>
+    <rect x="34" y="28" width="202" height="35" fill="#20211f"/>
+    <text x="50" y="51" fill="#e9e6dc" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">LISTEN FOR A NEED</text>
+    <rect x="803" y="268" width="203" height="35" fill="#4267ad"/>
+    <text x="819" y="291" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">SHAPE AN IDEA</text>
+    <path d="M216 64 326 112M820 247l-92-43" stroke="#20211f" stroke-width="1" stroke-dasharray="4 6"/>
+  </g>
+
+  <text x="80" y="778" fill="#20211f" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">FIRST, FIND WHO NEEDS HELP.</text>
+  <text x="1120" y="778" fill="#62635e" font-family="Arial,sans-serif" font-size="13" text-anchor="end" letter-spacing="2">TEAM IDEATION / IN PROGRESS</text>
+  <path d="M80 808h1040" stroke="#aaa79c" stroke-width="1"/>
+  <text x="80" y="841" fill="#62635e" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">CONCEPT BOARD · NO SOLUTION SELECTED YET</text>
+</svg>

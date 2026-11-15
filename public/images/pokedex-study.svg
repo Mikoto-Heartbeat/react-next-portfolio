@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#d4e2d7"/>
+  <rect x="48" y="48" width="1104" height="804" fill="#f6f3e9"/>
+  <rect x="48" y="48" width="1104" height="83" fill="#243a34"/>
+  <circle cx="93" cy="89" r="11" fill="#b83f26"/>
+  <text x="121" y="96" fill="#f6f3e9" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">POKEDEX / APP STUDY</text>
+  <text x="1080" y="96" fill="#c0cec3" font-family="Arial,sans-serif" font-size="13" text-anchor="end" letter-spacing="2">REACT · TYPESCRIPT · API</text>
+  <text x="91" y="229" fill="#243a34" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-2">Explore the collection.</text>
+  <text x="94" y="269" fill="#63776d" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">A SMALL STUDY IN DATA, ROUTING AND COMPONENTS</text>
+  <rect x="92" y="302" width="1016" height="56" fill="#e6e9de"/>
+  <circle cx="122" cy="330" r="9" fill="none" stroke="#526c5d" stroke-width="2"/><path d="m129 337 10 10" stroke="#526c5d" stroke-width="2"/>
+  <path d="M160 330h340" stroke="#abb4a8" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(92 388)"><rect width="235" height="258" fill="#e4eddd"/><circle cx="117" cy="105" r="59" fill="#91b684"/><circle cx="117" cy="105" r="34" fill="#c5dcae"/><circle cx="104" cy="101" r="4" fill="#243a34"/><circle cx="130" cy="101" r="4" fill="#243a34"/><path d="M105 120q12 8 24 0" fill="none" stroke="#243a34" stroke-width="3"/><text x="117" y="203" fill="#243a34" font-size="13" font-weight="700" letter-spacing="1">ENTRY / 001</text><path d="M53 221h129" stroke="#aab6a9" stroke-width="2"/><text x="117" y="243" fill="#63776d" font-size="11">DETAIL ↗</text></g>
+    <g transform="translate(352 388)"><rect width="235" height="258" fill="#f1e2d5"/><circle cx="117" cy="105" r="59" fill="#ed9565"/><circle cx="117" cy="105" r="33" fill="#f6ce9f"/><path d="M86 77 93 47l22 21m20 0 22-21-7 32" fill="#c97e53"/><circle cx="104" cy="101" r="4" fill="#243a34"/><circle cx="130" cy="101" r="4" fill="#243a34"/><text x="117" y="203" fill="#243a34" font-size="13" font-weight="700" letter-spacing="1">ENTRY / 004</text><path d="M53 221h129" stroke="#c5ab9a" stroke-width="2"/><text x="117" y="243" fill="#8a6756" font-size="11">DETAIL ↗</text></g>
+    <g transform="translate(612 388)"><rect width="235" height="258" fill="#e4e7f0"/><circle cx="117" cy="105" r="59" fill="#829bcc"/><path d="M83 119q34-47 68 0v24q-34 20-68 0Z" fill="#d4dced"/><circle cx="104" cy="101" r="4" fill="#243a34"/><circle cx="130" cy="101" r="4" fill="#243a34"/><text x="117" y="203" fill="#243a34" font-size="13" font-weight="700" letter-spacing="1">ENTRY / 007</text><path d="M53 221h129" stroke="#a8afbf" stroke-width="2"/><text x="117" y="243" fill="#64718e" font-size="11">DETAIL ↗</text></g>
+    <g transform="translate(872 388)"><rect width="235" height="258" fill="#f3ebc9"/><circle cx="117" cy="105" r="59" fill="#e6c64d"/><path d="m79 83-5-30 32 23m35 0 30-23-6 34" fill="#9c7845"/><circle cx="104" cy="101" r="4" fill="#243a34"/><circle cx="130" cy="101" r="4" fill="#243a34"/><text x="117" y="203" fill="#243a34" font-size="13" font-weight="700" letter-spacing="1">ENTRY / 025</text><path d="M53 221h129" stroke="#c8bb8c" stroke-width="2"/><text x="117" y="243" fill="#897942" font-size="11">DETAIL ↗</text></g>
+  </g>
+  <path d="M92 700h1016" stroke="#bfc5b9" stroke-width="2"/>
+  <text x="92" y="757" fill="#243a34" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">01  FETCH DATA</text>
+  <text x="404" y="757" fill="#243a34" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">02  BUILD COMPONENTS</text>
+  <text x="791" y="757" fill="#243a34" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">03  CONNECT ROUTES</text>
+  <text x="1097" y="812" fill="#63776d" font-family="Arial,sans-serif" font-size="13" text-anchor="end" letter-spacing="2">UI STUDY / 02</text>
+</svg>

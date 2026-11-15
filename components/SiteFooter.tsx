@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { profile } from "@/data/profile";
@@ -8,7 +9,13 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <Container className={styles.inner}>
         <Link className={styles.brand} href="/">
-          {profile.name}
+          <Image
+            src="/images/mikoto-logo.png"
+            alt={`${profile.name}のロゴ`}
+            width={1536}
+            height={1024}
+            sizes="6rem"
+          />
         </Link>
         <p>© {new Date().getFullYear()} {profile.subname}</p>
         <a href="https://github.com/Mikoto-Heartbeat" target="_blank" rel="noreferrer">

@@ -19,9 +19,17 @@
 }
 
 .brand {
+  display: block;
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: 1rem;
+}
+
+.brand img {
+  width: 6rem;
+  height: auto;
+  filter: invert(1);
+  mix-blend-mode: multiply;
 }
 
 .inner > a:last-child {

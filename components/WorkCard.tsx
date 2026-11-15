@@ -24,7 +24,7 @@ export function WorkCard({
           <Image
             className={styles.thumbnail}
             src={work.thumbnail.url}
-            alt={`${work.title}のサムネイル`}
+            alt={work.thumbnailAlt ?? `${work.title}のサムネイル`}
             width={work.thumbnail.width}
             height={work.thumbnail.height}
             sizes="(max-width: 47.99rem) calc(100vw - 2.5rem), 15rem"
