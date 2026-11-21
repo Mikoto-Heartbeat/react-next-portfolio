@@ -42,34 +42,13 @@ export default async function HomePage() {
             <aside className={styles.heroAside}>
               <Image
                 className={styles.heroLogo}
-                src="/images/mikoto-logo.png"
+                src="/images/mikoto-logo-transparent.png"
                 alt="命音のポートフォリオロゴ"
-                width={1536}
-                height={1024}
+                width={1226}
+                height={493}
                 preload
                 sizes="(max-width: 48rem) 90vw, 44vw"
               />
-              <div
-                className={styles.progressPanel}
-                role="group"
-                aria-label="クイックダイアリーの夜機能を開発中"
-              >
-                <div className={styles.progressTop}>
-                  <span>クイックダイアリー</span>
-                  <span>IN PROGRESS</span>
-                </div>
-                <div className={styles.pathLine} aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <p className={styles.progressStatus}>夜機能</p>
-                <div className={styles.progressBottom}>
-                  <span>日記入力を実装中</span>
-                  <span>NIGHT FEATURE</span>
-                </div>
-              </div>
             </aside>
           </div>
           <div className={styles.heroBottom}>

@@ -1,37 +1,34 @@
 .hero {
   overflow: hidden;
-  background: var(--night);
+  background:
+    linear-gradient(125deg, var(--glass-accent-soft) 0 18%, transparent 18% 43%, var(--glass-highlight-soft) 43% 44%, transparent 44%),
+    conic-gradient(from 18deg at 72% 38%, var(--glass-base-soft) 0 19%, var(--glass-pane) 19% 31%, var(--glass-base-soft) 31% 58%, var(--glass-pane-muted) 58% 72%, var(--glass-base-deep) 72%);
   color: var(--paper);
 }
 
 .heroFrame { position: relative; padding-block: 1.3rem 1.5rem; }
-.heroTopline,.heroBottom,.kicker,.sectionIndex,.projectMeta,.imageNumber,.progressTop,.progressBottom,.heroAction,.projectMore,.inlineLink,.activityBand,.notes time,.nextLink { font-family: Arial, "Helvetica Neue", sans-serif; font-size: .67rem; font-weight: 600; letter-spacing: .09em; }
+.heroTopline,.heroBottom,.kicker,.sectionIndex,.projectMeta,.imageNumber,.heroAction,.projectMore,.inlineLink,.activityBand,.notes time,.nextLink { font-family: Arial, "Helvetica Neue", sans-serif; font-size: .67rem; font-weight: 600; letter-spacing: .09em; }
 .heroTopline,.heroBottom { display: flex; justify-content: space-between; color: #aaa9a3; }
 .heroTopline { border-bottom: 1px solid #ffffff30; padding-bottom: 1.1rem; }
-.heroMain { display: grid; min-height: min(47rem, calc(100svh - 9rem)); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 3rem; padding-block: 4rem 3.5rem; }
+.heroMain { --hero-title-size: clamp(3.5rem, 5vw, 5.5rem); display: grid; min-height: min(47rem, calc(100svh - 9rem)); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 3rem; padding-block: 4rem 3.5rem; }
 .heroCopy { position: relative; z-index: 1; min-width: 0; }
 .kicker { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.4rem; color: #c8c6bd; }
 .liveDot { width: .48rem; height: .48rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px #e25b3a22; }
-.hero h1 { display: grid; gap: .04em; margin: 0; font-size: clamp(3.5rem, 6.2vw, 6.6rem); font-weight: 650; letter-spacing: -.09em; line-height: 1.04; }
+.hero h1 { display: grid; gap: .04em; margin: 0; font-size: var(--hero-title-size); font-weight: 650; letter-spacing: -.09em; line-height: 1.04; }
 .lastLine { color: var(--signal); }
 .intro { margin: 2rem 0 0; color: #c8c6bd; font-size: clamp(.96rem, 1.4vw, 1.1rem); line-height: 2; }
 .heroAction { display: inline-flex; min-width: 12rem; justify-content: space-between; margin-top: 2.1rem; border-bottom: 1px solid #ffffff66; padding: .8rem 0; color: var(--paper); transition: color .2s,border-color .2s; }
 .heroAction:hover { border-color: var(--signal); color: var(--signal); }
-.heroAside { display: grid; min-width: 0; justify-items: center; gap: .5rem; }
-.heroLogo { display: block; width: min(100%, 44rem); height: auto; mix-blend-mode: screen; }
-.progressPanel { position: relative; display: flex; width: 100%; min-height: 13rem; flex-direction: column; justify-content: space-between; align-self: center; border-left: 1px solid #ffffff26; padding: 1rem 0 1rem 2.4rem; }
-.progressPanel::before,.progressPanel::after { position: absolute; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); content: ""; }
-.progressPanel::before { top: 0; }.progressPanel::after { bottom: 0; background: #f0eee7; }
-.progressTop,.progressBottom { display: flex; justify-content: space-between; color: #a9aaa5; line-height: 1.8; }
-.progressTop span:last-child { text-align: right; }
-.pathLine { position: absolute; inset: 17% 0 17% 2.4rem; }
-.pathLine::before { position: absolute; top: 5%; bottom: 6%; left: 48%; width: 1px; transform: rotate(30deg); background: repeating-linear-gradient(to bottom,#f0eee755 0 3px,transparent 3px 8px); content: ""; }
-.pathLine span { position: absolute; z-index: 1; left: calc(48% - .33rem); width: .66rem; height: .66rem; border: 1px solid var(--signal); border-radius: 50%; background: var(--night); }
-.pathLine span:nth-child(1) { top: 5%; }.pathLine span:nth-child(2) { top: 33%; left: calc(48% + 2.2rem); background: var(--signal); }.pathLine span:nth-child(3) { top: 62%; left: calc(48% + 3.3rem); }.pathLine span:nth-child(4) { bottom: 6%; left: calc(48% + 5.1rem); background: #f0eee7; border-color: #f0eee7; }
-.progressStatus { position: absolute; z-index: 2; top: 42%; left: 0; margin: 0; color: var(--paper); font-size: clamp(2rem, 4vw, 3.7rem); font-weight: 600; letter-spacing: -.07em; }
+.heroAside { display: grid; min-width: 0; justify-items: center; gap: .5rem; transform: translateY(2.5rem); }
+.heroLogo { display: block; width: auto; max-width: 100%; height: calc(var(--hero-title-size) * 2.12); object-fit: contain; mix-blend-mode: screen; }
 .heroBottom { border-top: 1px solid #ffffff30; padding-top: 1rem; }
 
-.statement,.journal { background: var(--paper); }
+.statement,.journal {
+  background:
+    linear-gradient(145deg, transparent 0 21%, var(--glass-accent-soft) 21% 22%, transparent 22% 54%, var(--glass-highlight-soft) 54% 55%, transparent 55%),
+    conic-gradient(from 30deg at 28% 68%, var(--glass-base) 0 22%, var(--glass-pane-warm) 22% 38%, var(--glass-base-soft) 38% 64%, var(--glass-pane-deep) 64% 79%, var(--glass-base) 79%);
+  color: var(--paper);
+}
 .statement { padding-block: clamp(5rem, 9vw, 9rem); }
 .statementGrid { position: relative; display: grid; grid-template-columns: .72fr 1.6fr .45fr; gap: 2rem; }
 .sectionIndex { margin: .5rem 0; color: var(--dim); text-transform: uppercase; }
@@ -42,7 +39,13 @@
 .stamp { align-self: center; justify-self: end; border: 1px solid #b3afa2; border-radius: 50%; padding: 1.35rem .92rem; color: var(--signal); font-family: Arial,sans-serif; font-size: .58rem; font-weight: 700; letter-spacing: .1em; line-height: 1.7; text-align: center; transform: rotate(9deg); }
 .mobileBreak { display: none; }
 
-.projects { padding-block: clamp(4.5rem, 8vw, 8rem); background: var(--signal); color: var(--paper); }
+.projects {
+  padding-block: clamp(4.5rem, 8vw, 8rem);
+  background:
+    linear-gradient(160deg, transparent 0 30%, var(--glass-accent-strong) 30% 31%, transparent 31% 63%, var(--glass-highlight-medium) 63% 64%, transparent 64%),
+    conic-gradient(from 48deg at 60% 42%, var(--glass-base) 0 17%, var(--glass-pane-amber) 17% 28%, var(--glass-base-soft) 28% 55%, var(--glass-pane-olive) 55% 69%, var(--glass-base) 69%);
+  color: var(--paper);
+}
 .sectionHead { display: grid; grid-template-columns: .72fr 1.6fr; gap: 2rem; margin-bottom: 3.5rem; }
 .projects .sectionIndex { color: var(--paper); }
 .sectionHeadRight { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
@@ -78,7 +81,13 @@
 .activityList li > span:last-child { color: #ffe7df; }
 .empty { border-top: 1px solid currentColor; padding-top: 1.5rem; }
 
-.toolkit { padding-block: clamp(5rem,9vw,9rem); background: #dcd8cb; }
+.toolkit {
+  padding-block: clamp(5rem,9vw,9rem);
+  background:
+    linear-gradient(32deg, transparent 0 27%, var(--glass-accent-soft) 27% 28%, transparent 28% 57%, var(--glass-highlight-soft) 57% 58%, transparent 58%),
+    conic-gradient(from 70deg at 42% 58%, var(--glass-base) 0 24%, var(--glass-pane-green) 24% 41%, var(--glass-base-soft) 41% 66%, var(--glass-pane-muted) 66% 81%, var(--glass-base) 81%);
+  color: var(--paper);
+}
 .toolkitGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
 .toolkit h2 { margin-top: 2rem; }
 .toolkitNote { max-width: 25rem; margin-top: 1.5rem; color: var(--dim); line-height: 1.8; }
@@ -111,11 +120,9 @@
 .nextMark { position: absolute; right: -1.5rem; bottom: -5rem; color: #ffffff08; font: 800 clamp(19rem,42vw,41rem)/.8 "Yu Gothic",sans-serif; letter-spacing: -.08em; pointer-events: none; }
 
 @media(max-width: 48rem) {
-  .heroMain { min-height: auto; grid-template-columns: 1fr; gap: 3rem; padding-block: 5rem 3rem; }
-  .hero h1 { font-size: clamp(3.5rem,10.5vw,5.5rem); }
-  .progressPanel { min-height: 15rem; margin-left: .5rem; }
-  .progressStatus { top: 39%; }
-  .pathLine { inset-block: 14%; }
+  .heroMain { --hero-title-size: clamp(3.5rem,10.5vw,5.5rem); min-height: auto; grid-template-columns: 1fr; gap: 3rem; padding-block: 5rem 3rem; }
+  .heroAside { transform: none; }
+  .heroLogo { width: min(100%, 44rem); height: auto; }
   .statementGrid { grid-template-columns: 1fr; gap: 1rem; }
   .statement h2 { font-size: clamp(2.6rem,9vw,4.3rem); }
   .stamp { position: absolute; right: .5rem; bottom: .2rem; }

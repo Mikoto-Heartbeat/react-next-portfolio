@@ -154,16 +154,18 @@ export function InitialLoadingExperience({
         aria-hidden={!isVisible}
         inert={!isVisible}
       >
-        <div className={styles.loaderContent}>
+        <div className={styles.logoStage}>
           <Image
             className={styles.logo}
-            src="/images/mikoto-logo.png"
+            src="/images/mikoto-logo-transparent.png"
             alt="命音のロゴ"
-            width={1536}
-            height={1024}
-            sizes="(max-width: 48rem) 90vw, 78vw"
+            width={1226}
+            height={493}
+            sizes="(max-width: 48rem) 90vw, 44vw"
             preload
           />
+        </div>
+        <div className={styles.loaderContent}>
           <div className={styles.progressRow}>
             <div
               className={styles.progressTrack}

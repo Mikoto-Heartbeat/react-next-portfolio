@@ -1,6 +1,8 @@
 .footer {
   border-top: 1px solid var(--color-border);
-  background: var(--color-background);
+  background:
+    linear-gradient(145deg, transparent 0 48%, rgb(184 63 38 / 7%) 48% 49%, transparent 49%),
+    #080909;
 }
 
 .inner {
@@ -28,8 +30,6 @@
 .brand img {
   width: 6rem;
   height: auto;
-  filter: invert(1);
-  mix-blend-mode: multiply;
 }
 
 .inner > a:last-child {

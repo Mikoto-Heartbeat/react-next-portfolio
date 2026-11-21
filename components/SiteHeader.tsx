@@ -17,10 +17,10 @@ export function SiteHeader() {
         <Link className={styles.brand} href="/" aria-label="中村命音 ホーム">
           <Image
             className={styles.brandLogo}
-            src="/images/mikoto-logo.png"
+            src="/images/mikoto-logo-transparent.png"
             alt=""
-            width={1536}
-            height={1024}
+            width={1226}
+            height={493}
             sizes="(max-width: 36rem) 6rem, 7rem"
           />
           <span className={styles.brandName}>MIKOTO NAKAMURA</span>

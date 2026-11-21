@@ -10,10 +10,10 @@ export function SiteFooter() {
       <Container className={styles.inner}>
         <Link className={styles.brand} href="/">
           <Image
-            src="/images/mikoto-logo.png"
+            src="/images/mikoto-logo-transparent.png"
             alt={`${profile.name}のロゴ`}
-            width={1536}
-            height={1024}
+            width={1226}
+            height={493}
             sizes="6rem"
           />
         </Link>

@@ -1,20 +1,38 @@
 :root {
-  --color-ink: #20211f;
+  --color-ink: #328e8e;
   --color-paper: #f1efe7;
-  --color-mist: #dedace;
-  --color-stone: #b83f26;
-  --color-background: var(--color-paper);
-  --color-surface: var(--color-mist);
-  --color-text: var(--color-ink);
-  --color-muted: #66665f;
-  --color-border: color-mix(in srgb, var(--color-ink) 20%, transparent);
-  --night: #20211f;
+  --color-mist: #55b725;
+  --color-stone: rgb(38, 184, 97);
+  --color-background: #080909;
+  --color-surface: #a4d38c;
+  --color-text: #f1efe7;
+  --color-muted: #aaa9a3;
+  --color-border: color-mix(in srgb, #f1efe7 18%, transparent);
+  --night: #064444;
   --paper: #f1efe7;
-  --signal: #b83f26;
-  --dim: #68685f;
-  --font-display: "Arial", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --signal: rgb(184, 38, 94);
+  --dim: #f1efe7;
+  --glass-ink: #91cde0c0;
+  --glass-base: #328e69;
+  --glass-base-soft: #48a887;
+  --glass-base-deep: #70d1b6a6;
+  --glass-pane: #63d487c3;
+  --glass-pane-warm: #328e6b;
+  --glass-pane-muted: #00604da6;
+  --glass-pane-deep: #4bbb83a6;
+  --glass-pane-amber: #2a8d6ca6;
+  --glass-pane-olive: #4ca0a0a6;
+  --glass-pane-green: #a5d0bca6;
+  --glass-forest: #64e3cca6;
+  --glass-accent-subtle: #35d452a6;
+  --glass-accent-soft: #45957ea6;
+  --glass-accent-strong: #9adacca6;
+  --glass-highlight-subtle: #85d5d5a6;
+  --glass-highlight-soft: #9fe9d4a6;
+  --glass-highlight-medium: #edf4f4a6;
+  --font-display: var(--font-m-plus-1),"WDXL Lubrifont JP N", sans-serif;
   --content-width: 76rem;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * {
@@ -29,9 +47,11 @@ html {
 }
 
 body {
-  background: var(--color-background);
+  background:
+    linear-gradient(135deg, transparent 0 24%, var(--glass-accent-subtle) 24% 25%, transparent 25% 52%, var(--glass-highlight-subtle) 52% 53%, transparent 53%),
+    linear-gradient(35deg, var(--glass-ink) 0 34%, var(--glass-forest) 34% 67%, var(--glass-base-deep) 67%);
   color: var(--color-text);
-  font-family: "Arial", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: "WDXL Lubrifont JP N", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,6 +96,8 @@ button {
 }
 
 .siteFrame {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-height: 100svh;
   flex-direction: column;
