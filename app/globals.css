@@ -30,9 +30,18 @@
   --glass-highlight-subtle: #85d5d5a6;
   --glass-highlight-soft: #9fe9d4a6;
   --glass-highlight-medium: #edf4f4a6;
+  --site-logo-width: 7rem;
+  --site-nav-width: 15rem;
+  --site-nav-inline-padding: 1.5rem;
   --font-display: var(--font-m-plus-1),"WDXL Lubrifont JP N", sans-serif;
   --content-width: 76rem;
   color-scheme: dark;
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --site-logo-width: 6rem;
+  }
 }
 
 * {
@@ -101,11 +110,19 @@ button {
   display: flex;
   min-height: 100svh;
   flex-direction: column;
+  padding-inline-start: var(--site-nav-width);
 }
 
 #main-content {
   min-width: 0;
   flex: 1;
+}
+
+@media (max-width: 47.99rem) {
+  .siteFrame {
+    padding-inline-start: 0;
+    padding-block-end: calc(3.6rem + env(safe-area-inset-bottom));
+  }
 }
 
 .skipLink {

@@ -12,7 +12,6 @@
   place-items: center;
   overflow: hidden;
   background: #101112;
-  padding: 2rem;
   touch-action: none;
 }
 
@@ -23,56 +22,49 @@
 
 .screen[data-leaving="true"] {
   pointer-events: none;
-  animation: slide-away-up 680ms cubic-bezier(0.72, 0, 0.28, 1) both;
+  animation: slide-away-up 1000ms linear both;
+}
+
+.screen[data-leaving="true"] .logo {
+  animation: logo-exit 1000ms linear both;
 }
 
 .loaderContent {
   display: grid;
-  width: min(92vw, 78rem);
+  width: min(32rem, calc(100vw - 2.5rem));
   justify-items: center;
 }
 
 .logoStage {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: var(--site-nav-inline-padding);
   display: grid;
-  width: min(calc(100vw - 2.5rem), var(--content-width));
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  transform: translate(-50%, -50%);
+  justify-items: start;
+  transform: translateY(-50%);
 }
 
 .logo {
   display: block;
-  width: min(100%, 44rem);
+  width: var(--site-logo-width);
   height: auto;
   mix-blend-mode: screen;
-  animation: logo-arrive 720ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+  animation: logo-arrive 720ms cubic-bezier(1) both;
 }
 
 .progressRow {
-  display: grid;
-  width: min(32rem, 78vw);
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-}
-
-.progressTrack {
-  height: 2px;
-  overflow: hidden;
-  background: rgb(241 239 231 / 24%);
-}
-
-.progressLine {
-  display: block;
+  display: flex;
   width: 100%;
-  height: 100%;
-  transform: scaleX(var(--progress));
-  transform-origin: left center;
-  background: #f1efe7;
-  transition: transform 160ms cubic-bezier(0.33, 0, 0.67, 1);
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.loadingLabel {
+  color: rgb(241 239 231 / 64%);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
 }
 
 .percentage {
@@ -98,58 +90,65 @@
 @keyframes logo-arrive {
   from {
     opacity: 0;
-    transform: scale(0.96);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+  }
+}
+
+@keyframes logo-exit {
+  0%,
+  38% {
+    opacity: 1;
+  }
+
+  48% {
+    opacity: 0.4;
+  }
+
+  54%,
+  to {
+    opacity: 0;
   }
 }
 
 @keyframes slide-away-up {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  38% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, -34vh, 0);
+  }
+
+  58% {
+    clip-path: inset(0 0 38% 0);
+    transform: translate3d(0, -43vh, 0);
+  }
+
+  72% {
+    clip-path: inset(0 0 64% 0);
+    transform: translate3d(0, -58vh, 0);
+  }
+
   to {
+    clip-path: inset(0 0 100% 0);
     transform: translate3d(0, -100%, 0);
   }
 }
 
 @media (max-width: 36rem) {
-  .screen {
-    padding: 1.25rem;
-  }
-
   .loaderContent {
-    width: 100%;
-  }
-
-  .progressRow {
     width: min(32rem, 84vw);
   }
 }
 
-@media (min-width: 48rem) {
-  .logoStage {
-    width: min(calc(100vw - 4rem), var(--content-width));
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 3rem;
-  }
-
-  .logo {
-    grid-column: 2;
-    width: auto;
-    max-width: 100%;
-    height: calc(clamp(3.5rem, 5vw, 5.5rem) * 2.12);
-    object-fit: contain;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .logo {
+  .screen[data-leaving="true"] .logo {
     animation: none;
-  }
-
-  .progressLine {
-    transition: none;
   }
 
   .screen[data-leaving="true"] {

@@ -24,7 +24,7 @@
 }
 
 .brandLogo {
-  width: 7rem;
+  width: var(--site-logo-width);
   height: auto;
 }
 
@@ -61,10 +61,6 @@
 }
 
 @media (max-width: 36rem) {
-  .brandLogo {
-    width: 6rem;
-  }
-
   .brandName {
     display: none;
   }

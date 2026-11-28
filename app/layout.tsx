@@ -4,7 +4,7 @@ import { WDXL_Lubrifont_JP_N } from "next/font/google";
 import { InitialLoadingExperience } from "@/components/InitialLoadingExperience";
 import { MatrixRain } from "@/components/MatrixRain";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { NavMenu } from "@/components/NavMenu";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <a className="skipLink" href="#main-content">
             本文へ移動
           </a>
-          <SiteHeader />
+          <NavMenu />
           <main id="main-content">{children}</main>
           <SiteFooter />
         </InitialLoadingExperience>

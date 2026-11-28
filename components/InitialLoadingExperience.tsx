@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import styles from "./InitialLoadingExperience.module.css";
 
-const exitDuration = 680;
+const exitDuration = 1000;
 const minimumLoadingDuration = 1850;
 const completePause = 220;
 
@@ -141,10 +141,6 @@ export function InitialLoadingExperience({
     };
   }, []);
 
-  const progressStyle = {
-    "--progress": progress / 100,
-  } as CSSProperties;
-
   return (
     <>
       <div
@@ -161,25 +157,22 @@ export function InitialLoadingExperience({
             alt="命音のロゴ"
             width={1226}
             height={493}
-            sizes="(max-width: 48rem) 90vw, 44vw"
+            sizes="(max-width: 36rem) 6rem, 7rem"
             preload
           />
         </div>
         <div className={styles.loaderContent}>
-          <div className={styles.progressRow}>
-            <div
-              className={styles.progressTrack}
-              role="progressbar"
-              aria-label="ページを読み込んでいます"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progress}
-              style={progressStyle}
-            >
-              <span className={styles.progressLine} />
-            </div>
-            <span className={styles.percentage} aria-hidden="true">
-              {String(progress).padStart(2, "0")}
+          <div
+            className={styles.progressRow}
+            role="progressbar"
+            aria-label="Loading"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
+            <span className={styles.loadingLabel}>LOADING</span>
+            <span className={styles.percentage}>
+              {String(progress).padStart(2, "0")}%
             </span>
           </div>
           <p className={styles.screenReaderStatus} role="status" aria-live="polite">
