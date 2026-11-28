@@ -1,11 +1,10 @@
+import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 import { MAX_MESSAGE, stageOf, type Memory } from "@/lib/futureSelf";
 
 export const runtime = "nodejs";
 
-type ChatMessage = { role: "system" | "user"; content: string };
-
-const MODEL = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+const MODEL = process.env.GEMINI_MODEL ?? "gemini-4-hydrogen";
 
 // 簡易レート制限（同一IPで1分に6回まで。サーバーのメモリ上なので目安程度）
 const hits = new Map<string, number[]>();
@@ -17,28 +16,39 @@ function isLimited(ip: string) {
   return list.length > 6;
 }
 
-async function chat(
-  messages: ChatMessage[],
-  options: { json?: boolean; maxTokens: number },
+async function generateText(
+  ai: GoogleGenAI,
+  systemInstruction: string,
+  input: string,
+  options: { json?: boolean; maxOutputTokens: number },
 ): Promise<string> {
-  const res = await fetch(`${process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1"}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+  const interaction = await ai.interactions.create({
+    model: MODEL,
+    system_instruction: systemInstruction,
+    input,
+    generation_config: {
+      max_output_tokens: options.maxOutputTokens,
+      thinking_level: "minimal",
     },
-    body: JSON.stringify({
-      model: MODEL,
-      messages,
-      max_completion_tokens: options.maxTokens,
-      ...(options.json ? { response_format: { type: "json_object" } } : {}),
-    }),
+    ...(options.json
+      ? {
+          response_format: {
+            type: "text" as const,
+            mime_type: "application/json" as const,
+            schema: {
+              type: "object",
+              properties: {
+                summary: { type: "string" },
+                values: { type: "array", items: { type: "string" } },
+              },
+              required: ["summary", "values"],
+            },
+          },
+        }
+      : {}),
+    store: false,
   });
-  if (!res.ok) throw new Error(`OpenAI API error: ${res.status}`);
-  const data = (await res.json()) as {
-    choices?: { message?: { content?: string } }[];
-  };
-  return data.choices?.[0]?.message?.content?.trim() ?? "";
+  return interaction.output_text?.trim() ?? "";
 }
 
 function cleanMemory(input: unknown): Memory {
@@ -103,9 +113,10 @@ ${memory.values.length ? memory.values.join("、") : "（まだない）"}
 }
 
 export async function POST(request: Request) {
-  if (!process.env.OPENAI_API_KEY) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
     return NextResponse.json(
-      { error: "OPENAI_API_KEY が設定されていません。.env.local に追加してください。" },
+      { error: "GEMINI_API_KEY が設定されていません。.env.local に追加してください。" },
       { status: 503 },
     );
   }
@@ -145,27 +156,22 @@ export async function POST(request: Request) {
     })
     .filter((r) => r.text);
 
+  const ai = new GoogleGenAI({ apiKey });
+
   // 会話生成と、過去ログの要約・価値観の抽出を並行して実行する
   const [replyResult, memoryResult] = await Promise.allSettled([
-    chat(
-      [
-        { role: "system", content: replyPrompt(memory, recent) },
-        { role: "user", content: message },
-      ],
-      { maxTokens: 400 },
-    ),
-    chat(
-      [
-        { role: "system", content: memoryPrompt(memory) },
-        { role: "user", content: message },
-      ],
-      { json: true, maxTokens: 600 },
-    ),
+    generateText(ai, replyPrompt(memory, recent), message, {
+      maxOutputTokens: 400,
+    }),
+    generateText(ai, memoryPrompt(memory), message, {
+      json: true,
+      maxOutputTokens: 600,
+    }),
   ]);
 
   if (replyResult.status === "rejected" || !replyResult.value) {
     return NextResponse.json(
-      { error: "返信の生成に失敗しました。時間をおいて再度お試しください。" },
+      { error: "Gemini APIで返信を生成できませんでした。APIキーや利用状況を確認し、時間をおいて再度お試しください。" },
       { status: 502 },
     );
   }

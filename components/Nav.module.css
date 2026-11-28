@@ -91,6 +91,10 @@
   color: var(--deep);
 }
 
+.mobileLab {
+  display: none;
+}
+
 .solid .cta:hover {
   background: var(--deep);
   color: #fff;
@@ -99,5 +103,16 @@
 @media (max-width: 900px) {
   .links {
     display: none;
+  }
+
+  .mobileLab {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .cta {
+    padding: 6px 12px;
+    font-size: 0.72rem;
   }
 }

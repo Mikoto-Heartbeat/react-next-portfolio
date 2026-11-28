@@ -37,14 +37,30 @@ Node.js 24系を使います（`.nvmrc` 参照）。
 
 ## Lab（2ページ目）: 未来の自分から返信が来る
 
-`/lab` に、OpenAI API を使った体験ページがあります。
+`/lab` は Gemini API を使った体験ページです。
 
-```bash
-cp .env.example .env.local   # OPENAI_API_KEY を記入
-npm run dev
-```
+1. [Google AI StudioでGemini APIキーを作成](https://aistudio.google.com/apikey)します。
+2. `.env.local` がまだない場合だけ、リポジトリ直下で作成します。
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. `.env.local` に次の設定を追加します。既存ファイルがある場合は上書きせず、行を追加してください。
+
+   ```env
+   GEMINI_API_KEY=ここに取得したAPIキー
+   GEMINI_MODEL=gemini-4-hydrogen
+   ```
+
+   `GEMINI_MODEL` は省略可能です。省略した場合は `gemini-4-hydrogen` を使用します。
+4. `.env.local` はGitの追跡対象外です。APIキーをブラウザー側のコードや `NEXT_PUBLIC_` 変数に置かず、GitHubにもコミットしないでください。開発サーバーを起動するか、設定変更後に再起動します。
+
+   ```bash
+   npm run dev
+   ```
 
 - `app/api/future-self/route.ts`: 会話生成と、過去ログの要約・価値観の抽出を並行して呼ぶAPI
 - `components/lab/FutureSelf.tsx`: 入力フォームと履歴。記録はブラウザの localStorage に保存
 - `lib/futureSelf.ts`: 記録の件数に応じた人格の段階（はじめまして → あなた自身になった）
-- APIキーはサーバー側だけで使い、ブラウザには出ません。公開する場合は利用量の上限をOpenAI側でも設定してください。
+- APIキーはサーバー側だけで使い、ブラウザには出ません。公開する場合はGoogle AI Studio側で利用状況と利用制限を確認してください。入力内容はGemini APIに送信されるため、個人情報や機密情報は入力しないでください。

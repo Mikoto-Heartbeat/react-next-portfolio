@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import Link from "next/link";
 import { navItems, profile } from "@/data/portfolio";
 import { useScrollFrame, type ScrollState } from "@/hooks/useScrollFrame";
 import styles from "./Nav.module.css";
@@ -23,10 +24,17 @@ export function Nav() {
         <ul className={styles.links}>
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href}>{item.label}</a>
+              {item.href.startsWith("#") ? (
+                <a href={item.href}>{item.label}</a>
+              ) : (
+                <Link href={item.href}>{item.label}</Link>
+              )}
             </li>
           ))}
         </ul>
+        <Link href="/lab" className={`${styles.cta} ${styles.mobileLab}`}>
+          Lab
+        </Link>
         <a href="#contact" className={styles.cta}>
           Contact
         </a>

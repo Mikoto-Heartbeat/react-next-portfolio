@@ -231,7 +231,7 @@ export function FutureSelf() {
           記録をすべて消す
         </button>
         <p className={styles.note}>
-          記録はこのブラウザにだけ保存されます。送信した文章は、返信の生成のため OpenAI のAPIに送られます。
+          記録はこのブラウザに保存されます。入力した文章と過去の要約は、返信生成のためGoogle Gemini APIに送信されます。個人情報や機密情報は入力しないでください。
         </p>
       </aside>
     </div>
