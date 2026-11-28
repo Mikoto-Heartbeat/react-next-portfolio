@@ -10,7 +10,7 @@
   min-height: 6rem;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.rem;
   color: var(--color-muted);
   font-size: 0.78rem;
 }
@@ -49,5 +49,13 @@
     flex-wrap: wrap;
     gap: 0.6rem 1rem;
     padding-block: 1rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .footer {
+    width: calc(100% + var(--site-nav-width));
+    margin-inline-start: calc(-1 * var(--site-nav-width));
+    padding-inline-start: var(--site-nav-width);
   }
 }

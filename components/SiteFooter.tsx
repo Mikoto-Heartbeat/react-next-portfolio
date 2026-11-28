@@ -12,8 +12,8 @@ export function SiteFooter() {
           <Image
             src="/images/mikoto-logo-transparent.png"
             alt={`${profile.name}のロゴ`}
-            width={1226}
-            height={493}
+            width={226}
+            height={200}
             sizes="6rem"
           />
         </Link>
