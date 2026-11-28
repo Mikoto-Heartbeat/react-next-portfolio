@@ -10,36 +10,51 @@ type AdaptiveWorkVideoProps = {
   title: string;
 };
 
-export function AdaptiveWorkVideo({ desktopSrc, mobileSrc, poster, title }: AdaptiveWorkVideoProps) {
+export function AdaptiveWorkVideo({
+  desktopSrc,
+  mobileSrc,
+  poster,
+  title,
+}: AdaptiveWorkVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    let visible = false;
+    if (!video) {
+      return;
+    }
 
-    const updateSource = () => {
-      const useMobile = window.matchMedia("(max-width: 48rem)").matches;
-      const source = useMobile && mobileSrc ? mobileSrc : desktopSrc;
-      if (!video.src.endsWith(source)) {
-        video.src = source;
-        video.load();
+    const viewport = window.matchMedia("(max-width: 48rem)");
+    let isNearViewport = false;
+
+    const loadSource = () => {
+      if (!isNearViewport) {
+        return;
       }
+
+      const source = viewport.matches && mobileSrc ? mobileSrc : desktopSrc;
+      if (video.getAttribute("src") === source) {
+        return;
+      }
+
+      video.src = source;
+      video.load();
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) updateSource();
-    }, { rootMargin: "160px" });
-    const onResize = () => {
-      if (visible) updateSource();
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isNearViewport = entry.isIntersecting;
+        loadSource();
+      },
+      { rootMargin: "160px" },
+    );
 
     observer.observe(video);
-    window.addEventListener("resize", onResize);
+    viewport.addEventListener("change", loadSource);
+
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", onResize);
+      viewport.removeEventListener("change", loadSource);
       video.pause();
     };
   }, [desktopSrc, mobileSrc]);
