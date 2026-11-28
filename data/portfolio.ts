@@ -19,7 +19,7 @@ export const profile = {
   role: "AI Engineer",
   year: "2026",
   heroLead:
-    "AIエンジニア 山田 蒼。LLM・マルチモーダル・MLOpsを軸に、研究のアイデアを“毎日使えるプロダクト”へ仕上げています。",
+    "スーパーAIエンジニア専攻 中村命音。LLM・マルチモーダル・MLOpsを軸に、研究のアイデアを“毎日使えるプロダクト”へ仕上げています。",
   email: "hello@example.com",
   socials: [
     { label: "GITHUB", href: "#" },
@@ -34,7 +34,6 @@ export const navItems = [
   { href: "#works", label: "Works" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
-  { href: "/lab", label: "Lab" },
 ] as const;
 
 export const aboutParagraphs = [
