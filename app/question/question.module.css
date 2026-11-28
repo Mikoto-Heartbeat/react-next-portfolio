@@ -1,0 +1,31 @@
+.page { background:#f3f1e8; color:#172321; }
+.hero { min-height:28rem; display:grid; align-items:end; background:linear-gradient(135deg,#0a201d,#325d54); color:#f6f3e8; }
+.hero > div { padding-block:7rem 4rem; }
+.eyebrow { margin:0 0 1.2rem; color:#83bfb0; font:700 .68rem Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+.hero h1 { margin:0; font-size:clamp(3.2rem,8vw,7rem); letter-spacing:-.07em; line-height:.95; }
+.hero p:last-of-type { margin-top:1.5rem; color:#d7e2dc; }
+.count { display:flex; align-items:center; gap:.8rem; margin-top:2.5rem; }
+.count strong { font-size:2.5rem; }
+.count span { color:#9bb0a8; font:700 .65rem Arial,sans-serif; text-transform:uppercase; }
+.nav { display:grid; grid-template-columns:repeat(5,1fr); margin-block:4rem; border-top:1px solid #bcc3bb; }
+.nav a { display:flex; flex-direction:column; gap:.6rem; border-right:1px solid #bcc3bb; border-bottom:1px solid #bcc3bb; padding:1.2rem; }
+.nav a:first-child { border-left:1px solid #bcc3bb; }
+.nav span { color:#66877d; font:700 .65rem Arial,sans-serif; }
+.chapter { scroll-margin-top:3rem; border-top:1px solid #bcc3bb; padding-block:5rem; }
+.chapterHeading { margin-bottom:2.5rem; }
+.chapterHeading p { color:#66877d; font:700 .65rem Arial,sans-serif; text-transform:uppercase; }
+.chapterHeading h2 { margin:.5rem 0; font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.06em; }
+.chapterHeading span { color:#718079; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:#bcc3bb; border:1px solid #bcc3bb; }
+.card { min-height:15rem; background:#f3f1e8; padding:1.5rem; }
+.number { display:block; color:#66877d; font:700 .68rem Arial,sans-serif; }
+.card h3 { margin:.9rem 0 1.2rem; font-size:1.12rem; line-height:1.6; }
+.card p { margin:0; color:#596761; line-height:1.9; }
+.card small { display:block; margin-bottom:.4rem; color:#66877d; font:700 .58rem Arial,sans-serif; text-transform:uppercase; }
+.returnLink { display:inline-block; margin-top:2rem; border-bottom:1px solid #82948d; padding-bottom:.4rem; }
+@media(max-width:48rem) {
+  .hero { min-height:24rem; }
+  .nav { grid-template-columns:1fr; }
+  .nav a,.nav a:first-child { border-left:1px solid #bcc3bb; }
+  .grid { grid-template-columns:1fr; }
+}

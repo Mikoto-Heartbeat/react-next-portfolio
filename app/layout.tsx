@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "AI開発を学ぶ中村命音のポートフォリオ。アプリ制作、企業プロジェクト、学びと試作の記録を掲載しています。",
+    "時々命音の小説、作品、プロフィールを掲載する展示サイトです。",
 };
 
 type RootLayoutProps = {

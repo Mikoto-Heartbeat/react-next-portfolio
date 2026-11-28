@@ -4,9 +4,9 @@ import styles from "./NavMenu.module.css";
 
 const navigation = [
   { href: "/", label: "ホーム" },
+  { href: "/books", label: "小説" },
+  { href: "/question", label: "100の質問" },
   { href: "/profile", label: "プロフィール" },
-  { href: "/works", label: "作品" },
-  { href: "/blog", label: "ブログ" },
 ] as const;
 
 export function NavMenu() {
