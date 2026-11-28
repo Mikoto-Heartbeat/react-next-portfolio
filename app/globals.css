@@ -1,13 +1,20 @@
 :root {
-  --color-background: #ffffff;
-  --color-text: #202020;
-  --color-muted: #666666;
-  --color-border: #dedede;
-  --content-width: 52rem;
+  --deep: #043a40;
+  --turq: #0a6b72;
+  --turq2: #14959c;
+  --mint: #8fe6dd;
+  --ink: #06292d;
+  --white: #ffffff;
+  --mist: #eef7f7;
+  --line: rgba(6, 41, 45, 0.14);
+  --display: var(--font-sora), var(--font-noto), sans-serif;
+  --body: var(--font-noto), var(--font-sora), sans-serif;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -15,70 +22,69 @@ html {
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--white);
   line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-img,
-svg {
+img {
   display: block;
   max-width: 100%;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
-a:hover {
-  text-decoration-thickness: 0.12em;
+.wrap {
+  width: min(1180px, 100% - 48px);
+  margin-inline: auto;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 0.15rem solid currentColor;
-  outline-offset: 0.25rem;
+.eyebrow {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--turq2);
+  font-weight: 600;
 }
 
-.siteFrame {
-  display: grid;
-  min-height: 100svh;
-  grid-template-rows: auto 1fr auto;
+.title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 14px;
 }
 
-#main-content {
-  min-width: 0;
+/* スクロールで現れる演出（Revealコンポーネントが data-in を付与） */
+.reveal {
+  opacity: 0;
+  transform: translateY(46px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.skipLink {
-  position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 100;
-  transform: translateY(-200%);
-  border: 1px solid var(--color-text);
-  background: var(--color-background);
-  padding: 0.6rem 0.9rem;
-  font-weight: 700;
+.reveal[data-in] {
+  opacity: 1;
+  transform: none;
 }
 
-.skipLink:focus {
-  transform: translateY(0);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::selection {
-  background: #ececec;
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

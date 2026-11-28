@@ -1,0 +1,16 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--deep), var(--turq) 55%, var(--turq2));
+}
+
+.inner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.image {
+  object-fit: cover;
+}
