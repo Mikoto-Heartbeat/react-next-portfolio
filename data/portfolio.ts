@@ -34,6 +34,7 @@ export const navItems = [
   { href: "#works", label: "Works" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
+  { href: "/lab", label: "Lab" },
 ] as const;
 
 export const aboutParagraphs = [

@@ -34,3 +34,17 @@ Node.js 24系を使います（`.nvmrc` 参照）。
 
 `data/portfolio.ts` の `unsplash("photo-...")` のIDを、Unsplashで選んだ写真のIDに差し替えます。
 画像ホストは `next.config.ts` で `images.unsplash.com` を許可済みです。
+
+## Lab（2ページ目）: 未来の自分から返信が来る
+
+`/lab` に、OpenAI API を使った体験ページがあります。
+
+```bash
+cp .env.example .env.local   # OPENAI_API_KEY を記入
+npm run dev
+```
+
+- `app/api/future-self/route.ts`: 会話生成と、過去ログの要約・価値観の抽出を並行して呼ぶAPI
+- `components/lab/FutureSelf.tsx`: 入力フォームと履歴。記録はブラウザの localStorage に保存
+- `lib/futureSelf.ts`: 記録の件数に応じた人格の段階（はじめまして → あなた自身になった）
+- APIキーはサーバー側だけで使い、ブラウザには出ません。公開する場合は利用量の上限をOpenAI側でも設定してください。

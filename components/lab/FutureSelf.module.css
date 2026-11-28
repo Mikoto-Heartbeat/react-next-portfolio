@@ -1,0 +1,283 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.label {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+}
+
+.textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 130px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  line-height: 1.8;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--mint);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.examples button {
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.examples button:hover {
+  background: rgba(143, 230, 221, 0.18);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.count {
+  font-family: var(--display);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.send {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--deep);
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    opacity 0.3s;
+}
+
+.send:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+.send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #ffb4a8;
+  font-size: 0.9rem;
+}
+
+.thread {
+  list-style: none;
+  margin-top: 48px;
+  display: grid;
+  gap: 36px;
+}
+
+.empty {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.92rem;
+}
+
+.turn {
+  display: grid;
+  gap: 14px;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.time {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.me {
+  justify-self: end;
+  max-width: 85%;
+  padding: 14px 20px;
+  border-radius: 20px 20px 4px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+  white-space: pre-wrap;
+}
+
+.future {
+  max-width: 92%;
+  padding: 22px 26px;
+  border-radius: 4px 24px 24px 24px;
+  background: linear-gradient(135deg, rgba(20, 149, 156, 0.55), rgba(143, 230, 221, 0.2));
+  border: 1px solid rgba(143, 230, 221, 0.35);
+}
+
+.future span {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--mint);
+  margin-bottom: 8px;
+}
+
+.future p {
+  font-size: 1.05rem;
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+
+.side {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  padding: 22px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stage {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.meter {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 10px;
+}
+
+.meter i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.6s;
+}
+
+.meter i[data-on] {
+  background: var(--mint);
+}
+
+.small {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chips span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(143, 230, 221, 0.16);
+  border: 1px solid rgba(143, 230, 221, 0.4);
+  font-size: 0.82rem;
+}
+
+.reset {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.reset:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.note {
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+    order: -1;
+  }
+
+  .me,
+  .future {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn {
+    animation: none;
+  }
+}
