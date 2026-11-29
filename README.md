@@ -23,7 +23,7 @@ Node.js 24系を使います（`.nvmrc` 参照）。
 
 ## スクロール演出の仕組み
 
-- **Hero**: スクロール量に応じて写真を `scale` と `translate` で動かす
+- **Hero**: Vanta.js の WAVES を背景に描画（`three` r134 固定。スクロールに合わせて `scale` と `translate` で動かす）
 - **ExpandSection**: 高さ300vhの中で `position: sticky` を使い、`clip-path` の切り抜きを広げる
 - **ParallaxImage**: 枠の画面内位置から、写真を枠の中でずらしながら拡大する
 - **ParallaxBand**: 全幅の写真と、横へ流れる輪郭文字
