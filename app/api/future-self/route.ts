@@ -186,13 +186,15 @@ export async function POST(request: Request) {
   let lastError: unknown;
   let onlyQuotaErrors = true;
   for (const model of modelChain()) {
+    const t0 = Date.now();
     try {
       result = await generate(ai, model, system, message);
+      console.info(`[future-self] ${model} ok in ${Date.now() - t0}ms`);
       break;
     } catch (e) {
       lastError = e;
       if (statusOf(e) !== 429) onlyQuotaErrors = false;
-      console.error(`[future-self] ${model} failed (${statusOf(e) ?? "?"}):`, e);
+      console.error(`[future-self] ${model} failed (${statusOf(e) ?? "?"}) after ${Date.now() - t0}ms:`, e);
     }
   }
 

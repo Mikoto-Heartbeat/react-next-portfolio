@@ -37,23 +37,44 @@ try {
   show("キーの確認に失敗（キーが無効、APIが無効、または地域制限）", e);
 }
 
-// 2. 順番どおりに、route.ts と同じ形式で1回ずつ呼ぶ（各モデルで1リクエスト消費します）
+// 2. 順番どおりに、route.ts と同じ形式（JSON出力・思考low）で呼び、かかった時間を測る
+//    各モデルで1リクエスト消費します。
+const schema = {
+  type: "object",
+  properties: {
+    reply: { type: "string" },
+    summary: { type: "string" },
+    values: { type: "array", items: { type: "string" } },
+  },
+  required: ["reply", "summary", "values"],
+};
+const levels = (process.env.CHECK_LEVELS ?? "low").split(",").map((s) => s.trim());
+
 for (const model of models) {
   if (available.length && !available.some((n) => n.endsWith(`/${model}`))) {
     console.error(`✗ ${model}: このキーのモデル一覧にありません（名前が違うか、使えません）\n`);
     continue;
   }
-  try {
-    const r = await ai.interactions.create({
-      model,
-      system_instruction: "短く日本語で答えてください。",
-      input: "こんにちは",
-      generation_config: { max_output_tokens: 2048, thinking_level: "low" },
-      store: false,
-    });
-    const text = r.output_text?.trim() ?? "";
-    console.log(`✓ ${model}: ${text ? `応答あり → ${text.slice(0, 60)}` : `応答が空（status: ${r.status}）`}\n`);
-  } catch (e) {
-    show(`${model} で失敗`, e);
+  for (const level of levels) {
+    const t0 = Date.now();
+    try {
+      const r = await ai.interactions.create({
+        model,
+        system_instruction:
+          "あなたは1年後の本人です。日本語2〜4文で静かに返信し、日記の要約(400字以内)と価値観(最大5個)も更新してください。",
+        input: "今日は発表の準備で遅くまで残った。うまく話せるか不安だけど、少し楽しくもあった。",
+        generation_config: { max_output_tokens: 3000, thinking_level: level },
+        response_format: { type: "text", mime_type: "application/json", schema },
+        store: false,
+      });
+      const ms = Date.now() - t0;
+      const text = r.output_text?.trim() ?? "";
+      console.log(
+        `${text ? "✓" : "✗"} ${model} [思考:${level}]: ${(ms / 1000).toFixed(1)}秒 ${text ? "" : `応答が空（status: ${r.status}）`}`,
+      );
+    } catch (e) {
+      console.error(`✗ ${model} [思考:${level}]: ${((Date.now() - t0) / 1000).toFixed(1)}秒で失敗`);
+      show(`${model} [思考:${level}]`, e);
+    }
   }
 }
