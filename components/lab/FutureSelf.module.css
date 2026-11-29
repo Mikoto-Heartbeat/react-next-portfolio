@@ -260,6 +260,85 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+.fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.fields label {
+  display: grid;
+  gap: 6px;
+}
+
+.fields label span {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--mint);
+}
+
+.input option {
+  color: #111;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mini {
+  margin-top: 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.buttons .mini {
+  margin-top: 0;
+}
+
+.mini:hover {
+  background: rgba(143, 230, 221, 0.18);
+  color: #fff;
+}
+
+.mini[data-primary] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--deep);
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
