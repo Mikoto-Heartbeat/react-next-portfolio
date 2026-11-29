@@ -28,7 +28,8 @@ async function generateText(
     input,
     generation_config: {
       max_output_tokens: options.maxOutputTokens,
-      thinking_level: "minimal",
+      // gemini-4-hydrogen は "minimal" を受け付けず 400 になる（low / medium / high / xhigh のみ）。
+      thinking_level: "low",
     },
     ...(options.json
       ? {
@@ -160,14 +161,24 @@ export async function POST(request: Request) {
 
   // 会話生成と、過去ログの要約・価値観の抽出を並行して実行する
   const [replyResult, memoryResult] = await Promise.allSettled([
+    // 思考トークンも max_output_tokens に含まれるため、余裕を持たせる
     generateText(ai, replyPrompt(memory, recent), message, {
-      maxOutputTokens: 400,
+      maxOutputTokens: 2048,
     }),
     generateText(ai, memoryPrompt(memory), message, {
       json: true,
-      maxOutputTokens: 600,
+      maxOutputTokens: 2048,
     }),
   ]);
+
+  if (replyResult.status === "rejected") {
+    console.error("[future-self] Gemini reply failed:", replyResult.reason);
+  } else if (!replyResult.value) {
+    console.error("[future-self] Gemini returned empty reply");
+  }
+  if (memoryResult.status === "rejected") {
+    console.error("[future-self] Gemini memory update failed:", memoryResult.reason);
+  }
 
   if (replyResult.status === "rejected" || !replyResult.value) {
     return NextResponse.json(
