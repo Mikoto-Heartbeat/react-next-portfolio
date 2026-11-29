@@ -50,10 +50,10 @@ Node.js 24系を使います（`.nvmrc` 参照）。
 
    ```env
    GEMINI_API_KEY=ここに取得したAPIキー
-   GEMINI_MODELS=gemini-4-hydrogen,gemini-3.7-flash,gemini-3.5-flash-lite
+   GEMINI_MODELS=gemini-3.5-flash-lite,gemini-3.7-flash,gemini-4-hydrogen
    ```
 
-   `GEMINI_MODELS` は省略可能です。左から順に試し、無料枠の上限（429）やエラーで失敗したら、次のモデルへ自動で切り替えます。省略した場合は上の3つを使用します。`GEMINI_MODEL` を1つだけ指定した場合は、それを先頭に使います。
+   `GEMINI_MODELS` は省略可能です。左から順に試し、無料枠の上限（429）やエラーで失敗したら、次のモデルへ自動で切り替えます。省略した場合は上の3つを使用します。1モデルあたり20秒（`GEMINI_TIMEOUT_MS` で変更可）で応答がなければ、次のモデルに切り替えます。`GEMINI_MODEL` を1つだけ指定した場合は、それを先頭に使います。
 4. `.env.local` はGitの追跡対象外です。APIキーをブラウザー側のコードや `NEXT_PUBLIC_` 変数に置かず、GitHubにもコミットしないでください。開発サーバーを起動するか、設定変更後に再起動します。
 
    ```bash

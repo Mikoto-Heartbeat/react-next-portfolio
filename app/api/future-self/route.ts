@@ -6,7 +6,12 @@ export const runtime = "nodejs";
 
 // 使うモデルの順番。上限（429）やエラーで失敗したら、次のモデルに自動で切り替える。
 // GEMINI_MODELS=a,b,c で指定。未指定なら GEMINI_MODEL を先頭に、既定の予備モデルを続ける。
-const DEFAULT_MODELS = ["gemini-4-hydrogen", "gemini-3.7-flash", "gemini-3.5-flash-lite"];
+// 軽くて速いモデルを先頭にする（実測: flash-lite 約1.6秒 / 3.7-flash は約129秒かかった）。
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-4-hydrogen"];
+
+// 1モデルあたりの待ち時間の上限。超えたら次のモデルに切り替える。
+// SDK は既定で429/5xxを最大5回、間隔を伸ばしながら再試行するため、止めないと何十秒も待たされる。
+const TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) > 0 ? Number(process.env.GEMINI_TIMEOUT_MS) : 20_000;
 function modelChain(): string[] {
   const list = (process.env.GEMINI_MODELS ?? "")
     .split(",")
@@ -65,7 +70,7 @@ async function generate(
       },
     },
     store: false,
-  });
+  }, { timeout_ms: TIMEOUT_MS, retries: { strategy: "none" } });
   const text = interaction.output_text?.trim() ?? "";
   if (!text) throw new Error("Geminiの応答が空でした");
   const parsed = JSON.parse(text) as Partial<Generated>;
