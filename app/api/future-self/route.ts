@@ -181,8 +181,19 @@ export async function POST(request: Request) {
   }
 
   if (replyResult.status === "rejected" || !replyResult.value) {
+    // GEMINI_DEBUG=1 のときだけ、原因を画面にも出す（本番では設定しない）
+    const detail =
+      process.env.GEMINI_DEBUG === "1"
+        ? replyResult.status === "rejected"
+          ? ` [${String((replyResult.reason as { status?: unknown })?.status ?? "")} ${(replyResult.reason as Error)?.message ?? replyResult.reason}]`
+          : " [Geminiの応答が空でした]"
+        : "";
     return NextResponse.json(
-      { error: "Gemini APIで返信を生成できませんでした。APIキーや利用状況を確認し、時間をおいて再度お試しください。" },
+      {
+        error:
+          "Gemini APIで返信を生成できませんでした。APIキーや利用状況を確認し、時間をおいて再度お試しください。" +
+          detail,
+      },
       { status: 502 },
     );
   }
