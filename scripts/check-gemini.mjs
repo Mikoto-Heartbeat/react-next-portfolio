@@ -3,7 +3,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const apiKey = process.env.GEMINI_API_KEY;
-const DEFAULT_MODELS = ["gemini-4-hydrogen", "gemini-3.7-flash", "gemini-3.5-flash-lite"];
+const DEFAULT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-4-hydrogen"];
 const listed = (process.env.GEMINI_MODELS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 const first = process.env.GEMINI_MODEL?.trim();
 const models = listed.length
@@ -66,7 +66,7 @@ for (const model of models) {
         generation_config: { max_output_tokens: 3000, thinking_level: level },
         response_format: { type: "text", mime_type: "application/json", schema },
         store: false,
-      });
+      }, { timeout_ms: 60_000, retries: { strategy: "none" } }); // route.ts と同じく自動再試行なし
       const ms = Date.now() - t0;
       const text = r.output_text?.trim() ?? "";
       console.log(

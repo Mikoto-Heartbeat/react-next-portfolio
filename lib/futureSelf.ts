@@ -16,7 +16,18 @@ export type Turn = {
   reply: string;
 };
 
-export type Stored = { memory: Memory; turns: Turn[] };
+/** 本人が入力するプロフィール。birthday は "MM-DD"（年は保存しない）。 */
+export type Profile = { name: string; birthday: string };
+
+export type Stored = { memory: Memory; turns: Turn[]; profile?: Profile | null };
+
+export const MAX_NAME = 20;
+
+/** 名前を整える。改行や制御文字を除き、長さを制限する。 */
+export function cleanName(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
+}
 
 export const emptyMemory: Memory = { summary: "", values: [], count: 0 };
 
