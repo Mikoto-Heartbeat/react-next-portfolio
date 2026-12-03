@@ -49,6 +49,11 @@
   color: var(--mint);
 }
 
+/* 暗い背景のLabでは、カード内の見出し（Persona、Valuesなど）も明るい色にする */
+.page :global(.eyebrow) {
+  color: var(--mint);
+}
+
 .title {
   margin: 16px 0 24px;
   font-family: var(--display);

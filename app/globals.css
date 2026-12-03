@@ -50,7 +50,8 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--turq2);
+  /* 小さな文字なので、白背景でもコントラスト比4.5:1以上になる色にする */
+  color: var(--turq);
   font-weight: 600;
 }
 
