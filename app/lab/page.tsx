@@ -41,7 +41,7 @@ export default function LabPage() {
 
       <main className="wrap">
         <section className={styles.intro}>
-          <div className={`eyebrow ${styles.eyebrow}`}>Experience</div>
+          <div className={`eyebrow ${styles.eyebrow}`}>Future Self</div>
           <h1 className={styles.title}>
             1年後の自分から、
             <br />

@@ -6,7 +6,6 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { animalOf, toBirthday } from "@/lib/animals";
 import {
   MAX_MESSAGE,
   MAX_NAME,
@@ -72,10 +71,10 @@ function parse(raw: string): Stored {
   return { memory: emptyMemory, turns: [], profile: null };
 }
 
+// 以前の保存形式（名前＋誕生日）が残っていても、名前だけを読み取る
 function parseProfile(input: unknown): Profile | null {
-  const p = (input ?? {}) as Partial<Profile>;
-  if (typeof p.birthday !== "string" || !animalOf(p.birthday)) return null;
-  return { name: cleanName(p.name), birthday: p.birthday };
+  const name = cleanName((input as Partial<Profile> | null)?.name);
+  return name ? { name } : null;
 }
 
 function ProfileCard({
@@ -83,44 +82,31 @@ function ProfileCard({
   onSave,
 }: {
   profile: Profile | null;
-  onSave: (profile: Profile) => void;
+  onSave: (profile: Profile | null) => void;
 }) {
-  const animal = profile ? animalOf(profile.birthday) : null;
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState("");
-  const [month, setMonth] = useState(0);
-  const [day, setDay] = useState(0);
-  const [error, setError] = useState("");
 
   function startEdit() {
     setName(profile?.name ?? "");
-    setMonth(profile ? Number(profile.birthday.slice(0, 2)) : 0);
-    setDay(profile ? Number(profile.birthday.slice(3)) : 0);
-    setError("");
     setEditing(true);
   }
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const birthday = toBirthday(month, day);
-    if (!birthday) {
-      setError("誕生日の月と日を、実在する日付で選んでください。");
-      return;
-    }
-    onSave({ name: cleanName(name), birthday });
+    const cleaned = cleanName(name);
+    onSave(cleaned ? { name: cleaned } : null);
     setEditing(false);
   }
 
-  if (profile && animal && !editing) {
+  if (profile && !editing) {
     return (
       <div className={styles.card}>
-        <div className="eyebrow">Animal</div>
-        <div className={styles.stage}>{animal.name}</div>
-        <p className={styles.small}>
-          {profile.name ? `${profile.name}さんの` : ""}動物タイプ。{animal.trait}
-        </p>
+        <div className="eyebrow">Name</div>
+        <div className={styles.stage}>{profile.name}</div>
+        <p className={styles.small}>未来の自分が、ときどきこの名前で呼びかけます。</p>
         <button type="button" onClick={startEdit} className={styles.mini}>
-          名前・誕生日を変更
+          名前を変更
         </button>
       </div>
     );
@@ -128,9 +114,9 @@ function ProfileCard({
 
   return (
     <form onSubmit={submit} className={styles.card}>
-      <div className="eyebrow">Animal</div>
+      <div className="eyebrow">Name</div>
       <p className={styles.small}>
-        名前と誕生日（月・日だけ）から、あなたの動物タイプを決めます。未来の自分の「最初の手がかり」になります。入力は任意です。
+        呼ばれたい名前があれば入力してください。入力は任意です。
       </p>
       <div className={styles.fields}>
         <label>
@@ -144,44 +130,7 @@ function ProfileCard({
             autoComplete="off"
           />
         </label>
-        <div className={styles.row}>
-          <label>
-            <span>誕生月</span>
-            <select
-              value={month}
-              onChange={(e) => setMonth(Number(e.target.value))}
-              className={styles.input}
-            >
-              <option value={0}>--</option>
-              {Array.from({ length: 12 }, (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  {i + 1}月
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>誕生日</span>
-            <select
-              value={day}
-              onChange={(e) => setDay(Number(e.target.value))}
-              className={styles.input}
-            >
-              <option value={0}>--</option>
-              {Array.from({ length: 31 }, (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  {i + 1}日
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
       </div>
-      {error ? (
-        <p role="alert" className={styles.error}>
-          {error}
-        </p>
-      ) : null}
       <div className={styles.buttons}>
         <button type="submit" className={styles.mini} data-primary="true">
           決める
@@ -226,10 +175,7 @@ export function FutureSelf() {
           message,
           memory,
           recent: turns.slice(-4).map(({ text, reply }) => ({ text, reply })),
-          // 誕生日そのものは送らず、名前と動物タイプのidだけを送る
-          profile: profile
-            ? { name: profile.name, animalId: animalOf(profile.birthday)?.id }
-            : undefined,
+          profile: profile ? { name: profile.name } : undefined,
         }),
       });
       const data = (await res.json()) as {
@@ -256,7 +202,7 @@ export function FutureSelf() {
   }
 
   function reset() {
-    if (window.confirm("これまでの記録、名前・誕生日、未来の自分の人格をすべて消します。よろしいですか？")) {
+    if (window.confirm("これまでの記録、名前、未来の自分の人格をすべて消します。よろしいですか？")) {
       persist({ memory: emptyMemory, turns: [], profile: null });
     }
   }
@@ -372,7 +318,7 @@ export function FutureSelf() {
           記録をすべて消す
         </button>
         <p className={styles.note}>
-          記録・名前・誕生日はこのブラウザに保存されます。入力した文章、過去の要約、名前、動物タイプは、返信生成のためGoogle Gemini APIに送信されます（誕生日そのものは送信しません）。動物タイプはこのサイト独自の遊びの診断で、科学的な根拠はありません。個人情報や機密情報は入力しないでください。
+          記録と名前はこのブラウザに保存されます。入力した文章、過去の要約、名前は、返信生成のためGoogle Gemini APIに送信されます。個人情報や機密情報は入力しないでください。
         </p>
       </aside>
     </div>
