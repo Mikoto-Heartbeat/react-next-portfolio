@@ -16,8 +16,8 @@ export type Turn = {
   reply: string;
 };
 
-/** 本人が入力するプロフィール。birthday は "MM-DD"（年は保存しない）。 */
-export type Profile = { name: string; birthday: string };
+/** 本人が入力するプロフィール（任意）。 */
+export type Profile = { name: string };
 
 export type Stored = { memory: Memory; turns: Turn[]; profile?: Profile | null };
 
