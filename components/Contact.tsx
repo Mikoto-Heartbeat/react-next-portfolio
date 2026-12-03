@@ -18,20 +18,18 @@ export function Contact() {
         </Reveal>
         <Reveal delay={2}>
           <p className={styles.contactText}>
-            お仕事のご相談、共同研究、登壇のご依頼など、お気軽にご連絡ください。
+            制作物へのご感想や、インターン・共同制作のお誘いなど、GitHubからお気軽にどうぞ。
           </p>
         </Reveal>
         <Reveal delay={3}>
-          <a href={`mailto:${profile.email}`} className={styles.mail}>
-            {profile.email}
+          <a
+            href={profile.github}
+            className={styles.mail}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            github.com/Mikoto-Heartbeat
           </a>
-          <div className={styles.social}>
-            {profile.socials.map((s) => (
-              <a key={s.label} href={s.href}>
-                {s.label}
-              </a>
-            ))}
-          </div>
         </Reveal>
       </div>
     </section>

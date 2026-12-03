@@ -42,9 +42,17 @@ export function Works() {
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <a href={project.href} className={styles.more}>
-                Case study →
-              </a>
+              {project.href ? (
+                <a
+                  href={project.href}
+                  className={styles.more}
+                  {...(project.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {project.linkLabel ?? "Case study →"}
+                </a>
+              ) : null}
             </Reveal>
           </article>
         ))}
