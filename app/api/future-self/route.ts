@@ -23,14 +23,44 @@ function modelChain(): string[] {
   return first ? [first, ...DEFAULT_MODELS.filter((m) => m !== first)] : DEFAULT_MODELS;
 }
 
-// 簡易レート制限（同一IPで1分に6回まで。サーバーのメモリ上なので目安程度）
+// 簡易レート制限（サーバーのメモリ上なので目安程度。複数インスタンスでは共有されない）
+// - 同一IPで1分に6回まで
+// - IPを偽装されても無料枠を使い切られないよう、全体でも1分に60回まで
+const WINDOW_MS = 60_000;
+const PER_IP_LIMIT = 6;
+const GLOBAL_LIMIT = 60;
 const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
+
 function isLimited(ip: string) {
   const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  globalHits = globalHits.filter((t) => now - t < WINDOW_MS);
+  const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+
+  // 古い記録が溜まり続けないよう、ときどき掃除する
+  if (hits.size > 1000) {
+    for (const [key, times] of hits) {
+      if (!times.some((t) => now - t < WINDOW_MS)) hits.delete(key);
+    }
+  }
+
+  if (globalHits.length >= GLOBAL_LIMIT || list.length >= PER_IP_LIMIT) {
+    hits.set(ip, list);
+    return true;
+  }
   list.push(now);
+  globalHits.push(now);
   hits.set(ip, list);
-  return list.length > 6;
+  return false;
+}
+
+// 接続元IPを推定する。ホスティング側が付けるヘッダーを優先し、
+// 利用者が自由に書き換えられる x-forwarded-for は最後の手段にする。
+function clientIp(request: Request) {
+  const h = request.headers;
+  const candidate =
+    h.get("x-vercel-forwarded-for") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for");
+  return candidate?.split(",")[0]?.trim() || "unknown";
 }
 
 type Generated = { reply: string; summary?: unknown; values?: unknown };
@@ -178,14 +208,16 @@ function combinedPrompt(
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return NextResponse.json(
-      { error: "GEMINI_API_KEY が設定されていません。.env.local に追加してください。" },
-      { status: 503 },
-    );
+    console.error("[future-self] GEMINI_API_KEY が設定されていません。.env.local に追加してください。");
+    // 設定方法は開発中だけ画面に出す。公開サイトの訪問者には一時停止として伝える。
+    const error =
+      process.env.NODE_ENV === "production"
+        ? "このデモは現在お休み中です。時間をおいて、もう一度お試しください。"
+        : "GEMINI_API_KEY が設定されていません。.env.local に追加してください。";
+    return NextResponse.json({ error }, { status: 503 });
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (isLimited(ip)) {
+  if (isLimited(clientIp(request))) {
     return NextResponse.json(
       { error: "リクエストが多すぎます。少し待ってからもう一度お試しください。" },
       { status: 429 },
