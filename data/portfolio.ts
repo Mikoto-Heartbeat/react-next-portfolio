@@ -9,24 +9,21 @@ export type Photo = { src: string; alt: string };
 export const photos = {
   hero: { src: unsplash("photo-1507525428034-b723cf961d3e"), alt: "ターコイズブルーの海" },
   circuit: { src: unsplash("photo-1518770660439-4636190af475"), alt: "回路基板のクローズアップ" },
-  portrait: { src: unsplash("photo-1500648767791-00dcc994a43e"), alt: "ポートレート" },
+  // 人物写真は本人と誤解されるため、イメージ写真にしている
+  about: { src: unsplash("photo-1485827404703-89b55fcc595e"), alt: "ロボットのイメージ" },
   globe: { src: unsplash("photo-1451187580459-43490279c0fa"), alt: "ネットワークでつながる地球" },
 } satisfies Record<string, Photo>;
 
+const GITHUB = "https://github.com/Mikoto-Heartbeat";
+
 export const profile = {
-  name: "Aoi Yamada",
-  nameJa: "山田 蒼",
-  role: "AI Engineer",
+  name: "Mikoto Nakamura",
+  nameJa: "中村 命音",
+  role: "Student Engineer",
   year: "2026",
   heroLead:
-    "スーパーAIエンジニア専攻 中村命音。LLM・マルチモーダル・MLOpsを軸に、研究のアイデアを“毎日使えるプロダクト”へ仕上げています。",
-  email: "hello@example.com",
-  socials: [
-    { label: "GITHUB", href: "#" },
-    { label: "X / TWITTER", href: "#" },
-    { label: "LINKEDIN", href: "#" },
-    { label: "ZENN", href: "#" },
-  ],
+    "スーパーAIエンジニア専攻の学生、中村命音です。Web制作と生成AIを軸に、学んだことを“触れるかたち”にして公開しています。",
+  github: GITHUB,
 } as const;
 
 export const navItems = [
@@ -38,15 +35,9 @@ export const navItems = [
 ] as const;
 
 export const aboutParagraphs = [
-  "大学院で自然言語処理を研究したのち、スタートアップとメガベンチャーでLLMアプリケーションの開発に従事。PoCで終わらせず、本番環境で長く愛されるAIシステムを作ることが得意です。",
-  "最近は、RAG基盤の評価設計、音声・画像を組み合わせたエージェント、そして推論コストの最適化に取り組んでいます。",
+  "スーパーAIエンジニア専攻で、Web・UI/UX・Pythonの基礎から学んでいる学生です。学んだことは、実際に触れる形にして確かめるようにしています。",
+  "最近は、Next.jsでのサイト制作、Gemini APIを使った体験づくり、Pythonでの画像処理に取り組んでいます。",
 ];
-
-export const stats = [
-  { value: "6+", label: "Years in ML" },
-  { value: "20+", label: "Models shipped" },
-  { value: "3", label: "Papers & talks" },
-] as const;
 
 export type Project = {
   id: string;
@@ -56,44 +47,64 @@ export type Project = {
   description: string;
   tags: string[];
   photo: Photo;
-  href: string;
+  /** 詳細ページやリポジトリのURL。ないときはリンクを出さない */
+  href?: string;
+  /** リンクの文言（既定: "Case study →"） */
+  linkLabel?: string;
 };
 
+// TODO(命音): 写真は仮のイメージ。実際の画面のスクリーンショットに差し替えると、伝わり方が大きく変わる。
+// TODO(命音): 「Quick Diaries」と「Microsoft Project」は、担当したことや使った技術を追記する。
 export const projects: Project[] = [
   {
-    id: "kaze",
+    id: "future-self",
     num: "01",
-    title: "Kaze",
-    jp: "社内ナレッジ検索RAG基盤",
+    title: "Future Self Lab",
+    jp: "1年後の自分から返信が届くAI体験",
     description:
-      "10万件超のドキュメントを対象にした社内向け検索・回答システム。ハイブリッド検索と自動評価パイプラインで、回答の正確性を継続的に改善。",
-    tags: ["LLM", "RAG", "pgvector", "FastAPI"],
+      "今日の出来事を書くと、Gemini APIが「1年後の自分」として返信するデモ。記録を要約して記憶として渡し、書くほど口調が本人に近づいていきます。",
+    tags: ["Gemini API", "Next.js", "TypeScript", "Route Handler"],
     photo: { src: unsplash("photo-1677442136019-21780ecad995"), alt: "AIのイメージ" },
-    href: "#",
+    href: "/lab",
+    linkLabel: "Try the demo →",
   },
   {
-    id: "umi",
+    id: "quick-diaries",
     num: "02",
-    title: "Umi",
-    jp: "多言語・音声エージェント",
-    description:
-      "音声認識から応答生成、音声合成までを300ms台で返すリアルタイム対話エージェント。日英中の切り替えにも自然に対応します。",
-    tags: ["Whisper", "Streaming LLM", "WebRTC", "TTS"],
-    photo: { src: unsplash("photo-1485827404703-89b55fcc595e"), alt: "ロボットのイメージ" },
-    href: "#",
+    title: "Quick Diaries",
+    jp: "クイックダイアリーズ アプリ開発",
+    description: "日記アプリ「クイックダイアリーズ」の開発に取り組みました。",
+    tags: ["App Development"],
+    photo: { src: unsplash("photo-1507525428034-b723cf961d3e"), alt: "静かな海のイメージ" },
   },
   {
-    id: "sango",
+    id: "portfolio",
     num: "03",
-    title: "Sango",
-    jp: "製造ライン向け異常検知",
+    title: "Portfolio",
+    jp: "このポートフォリオサイトの設計・実装",
     description:
-      "エッジデバイス上で動く軽量な異常検知モデル。蒸留と量子化で推論を従来比4倍に高速化し、誤検知率を大きく削減しました。",
-    tags: ["PyTorch", "ONNX", "Edge AI", "MLOps"],
+      "HTMLで作った展示サイトをもとに、Next.jsとTypeScriptで再設計。スクロールに連動する写真演出と、動きを減らす設定への対応を自分で実装しました。",
+    tags: ["Next.js", "React", "TypeScript", "Vanta.js"],
     photo: { src: unsplash("photo-1558494949-ef010cbdcc31"), alt: "サーバールーム" },
-    href: "#",
+    href: `${GITHUB}/react-next-portfolio`,
+    linkLabel: "View on GitHub →",
+  },
+  {
+    id: "microsoft-project",
+    num: "04",
+    title: "Microsoft Project",
+    jp: "Microsoft 企業プロジェクトへの参加",
+    description: "Microsoftとの企業プロジェクトに参加しました。",
+    tags: ["Company Project"],
+    photo: { src: unsplash("photo-1451187580459-43490279c0fa"), alt: "ネットワークでつながる地球" },
   },
 ];
+
+export const stats = [
+  { value: String(projects.length), label: "Works" },
+  { value: "2", label: "Main languages" },
+  { value: "1", label: "Live AI demo" },
+] as const;
 
 export const quote = {
   lead: "良いAIは、",
@@ -104,51 +115,57 @@ export const quote = {
 };
 
 export const skillWords = [
-  "Python",
-  "PyTorch",
-  "LangChain",
-  "Transformers",
-  "CUDA",
-  "Kubernetes",
   "TypeScript",
-  "Ray",
+  "React",
+  "Next.js",
+  "Gemini API",
+  "Python",
+  "OpenCV",
+  "NumPy",
+  "Pillow",
 ] as const;
 
 export const skills = [
   {
     no: "01",
-    title: "LLM & Agents",
-    text: "プロンプト設計、ファインチューニング、ツール呼び出し、評価基盤の構築まで一貫して担当。",
+    title: "Web Frontend",
+    text: "React・Next.js・TypeScriptで、読みやすさとレスポンシブを大切にした画面をつくる。",
   },
   {
     no: "02",
-    title: "Multimodal",
-    text: "音声・画像・テキストを組み合わせた推論。リアルタイム処理と低レイテンシ設計が得意。",
+    title: "Generative AI",
+    text: "Gemini APIを使い、APIキーをサーバー側だけで扱う形で、AIとの対話体験を設計する。",
   },
   {
     no: "03",
-    title: "MLOps",
-    text: "学習・デプロイ・監視の自動化。GPUコスト最適化と再現性のあるパイプラインを整備。",
+    title: "Python & Vision",
+    text: "OpenCV・NumPy・Pillowで画像処理プログラムを書き、保存失敗の検知など例外処理まで整える。",
   },
 ] as const;
 
 export const experience = [
   {
-    period: "2024 — Now",
-    title: "Senior AI Engineer",
-    org: "Company A",
-    text: "LLMプロダクトのテックリード。RAG基盤とエージェント開発を主導し、チーム8名を牽引。",
+    period: "Now",
+    title: "Next.js Portfolio",
+    org: "Personal project",
+    text: "このサイトを設計・実装。Gemini APIを使ったLabページも公開しています。",
   },
   {
-    period: "2021 — 2024",
-    title: "Machine Learning Engineer",
-    org: "Company B",
-    text: "音声認識と異常検知モデルの研究開発から本番運用まで担当。推論コストを60%削減。",
+    period: "Project",
+    title: "Microsoft 企業プロジェクト",
+    org: "Company project",
+    text: "Microsoftとの企業プロジェクトに参加しました。",
   },
   {
-    period: "2019 — 2021",
-    title: "M.Sc. in Computer Science",
-    org: "University of Kyoto",
-    text: "自然言語処理を専攻。国際会議での発表、オープンソースへのコントリビュートを実施。",
+    period: "Build",
+    title: "展示サイト「時々 命音」",
+    org: "Course assignment",
+    text: "紹介・100の質問・小説閲覧をHTMLで制作し、読みやすさとレスポンシブ対応を改善しました。",
+  },
+  {
+    period: "Study",
+    title: "スーパーAIエンジニア専攻",
+    org: "Student",
+    text: "Web基礎、UI/UX基礎、Python基礎を学んでいます。",
   },
 ] as const;

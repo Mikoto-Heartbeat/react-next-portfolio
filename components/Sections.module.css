@@ -367,30 +367,6 @@
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
 }
 
-.social {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  margin-top: 50px;
-  font-family: var(--display);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-}
-
-.social a {
-  opacity: 0.8;
-  border-bottom: 1px solid transparent;
-  transition:
-    opacity 0.3s,
-    border-color 0.3s;
-}
-
-.social a:hover {
-  opacity: 1;
-  border-color: #fff;
-}
-
 /* ---------- Footer ---------- */
 .footer {
   background: var(--deep);

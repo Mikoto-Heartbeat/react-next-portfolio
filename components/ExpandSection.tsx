@@ -86,12 +86,12 @@ export function ExpandSection() {
 
         <div ref={copyRef} className={`wrap ${styles.copy}`}>
           <div className={styles.big}>
-            Research × Engineering
+            Learn × Build
             <br />
-            for real-world impact.
+            for real-world use.
           </div>
           <p>
-            モデルの精度だけでなく、レイテンシ、コスト、運用のしやすさまで。技術と人の間をつなぐ設計を大切にしています。
+            見た目の心地よさだけでなく、読みやすさ、使いやすさ、仕組みの分かりやすさまで。技術と人の間をつなぐ設計を、作りながら学んでいます。
           </p>
         </div>
       </div>

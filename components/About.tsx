@@ -9,7 +9,7 @@ export function About() {
       <div className={`wrap ${styles.aboutGrid}`}>
         <Reveal>
           <ParallaxImage
-            photo={photos.portrait}
+            photo={photos.about}
             amount={10}
             sizes="(max-width: 900px) 100vw, 480px"
             className={styles.portrait}

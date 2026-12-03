@@ -21,7 +21,7 @@ const noto = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role} Portfolio`,
-  description: `AIエンジニア ${profile.nameJa}のポートフォリオ。LLM、マルチモーダル、MLOps。`,
+  description: `${profile.nameJa}（スーパーAIエンジニア専攻）のポートフォリオ。Web制作、生成AI、Python。`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
