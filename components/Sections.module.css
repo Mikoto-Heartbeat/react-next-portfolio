@@ -328,11 +328,15 @@
   letter-spacing: -0.01em;
 }
 
+/* 区切りの菱形は文字ではなく CSS で描く（絵文字・記号文字を使わない方針のため） */
 .marqueeTrack span::after {
-  content: "✦";
+  content: "";
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
   margin-left: 56px;
-  color: var(--turq2);
-  font-size: 0.7em;
+  background: var(--turq2);
+  transform: rotate(45deg);
   vertical-align: middle;
 }
 

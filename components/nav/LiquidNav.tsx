@@ -154,7 +154,7 @@ export function LiquidNav() {
     return isMobileRef.current ? r.left - t.left + r.width / 2 : r.top - t.top + r.height / 2;
   }, []);
 
-  /** hover → tap → focus → 現在ページ の優先順で目標を決めてばねに渡す */
+  /** hover、tap、focus、現在ページ の優先順で目標を決めてばねに渡す */
   const retarget = useCallback(
     (immediate = false) => {
       const current =
@@ -217,7 +217,7 @@ export function LiquidNav() {
     return () => ro.disconnect();
   }, [isMobile, retarget]);
 
-  // PC の形成アニメ：円 → 横伸び → 縦伸び → アイコン fade-in
+  // PC の形成アニメ：円、横伸び、縦伸び、アイコン fade-in の順
   useEffect(() => {
     const shape = shapeRef.current;
     const content = contentRef.current;

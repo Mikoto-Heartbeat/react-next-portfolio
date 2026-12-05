@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import type { VantaEffect } from "vanta/dist/vanta.waves.min";
 import { profile } from "@/data/portfolio";
 import {
@@ -144,7 +145,8 @@ export function Hero() {
         <p className={styles.sub}>{profile.heroLead}</p>
         <div className={styles.row}>
           <TransitionLink href="/works" className={`${styles.btn} ${styles.primary}`}>
-            View Works →
+            View Works
+            <ArrowRight size={18} aria-hidden="true" />
           </TransitionLink>
           <TransitionLink href="/contact" className={`${styles.btn} ${styles.ghost}`}>
             Get in touch

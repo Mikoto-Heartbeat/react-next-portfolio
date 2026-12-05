@@ -70,7 +70,7 @@ export function GlitchLoader() {
       Math.max(0, HARD_LIMIT_MS - performance.now()),
     );
 
-    // 0→100% のカウンタ。毎フレーム再レンダーしないよう DOM を直接書き換える。
+    // 0% から 100% へのカウンタ。毎フレーム再レンダーしないよう DOM を直接書き換える。
     // CSS アニメーションは初回ペイントから始まるので、時間軸もページ読み込み開始に揃える。
     let raf = 0;
     const tick = () => {
