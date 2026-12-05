@@ -142,10 +142,10 @@ export function Hero() {
         </h1>
         <p className={styles.sub}>{profile.heroLead}</p>
         <div className={styles.row}>
-          <a href="#works" className={`${styles.btn} ${styles.primary}`}>
+          <a href="/works" className={`${styles.btn} ${styles.primary}`}>
             View Works →
           </a>
-          <a href="#contact" className={`${styles.btn} ${styles.ghost}`}>
+          <a href="/contact" className={`${styles.btn} ${styles.ghost}`}>
             Get in touch
           </a>
         </div>

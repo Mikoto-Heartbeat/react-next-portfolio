@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Noto_Sans_JP, Sora } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { GlitchLoader, loaderInlineScript } from "@/components/GlitchLoader";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { LiquidNav } from "@/components/nav/LiquidNav";
 import { profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -20,14 +24,34 @@ const noto = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role} Portfolio`,
-  description: `AIエンジニア ${profile.nameJa}のポートフォリオ。LLM、マルチモーダル、MLOps。`,
+  // 子ページは template で「ページ名 | Mikoto Nakamura」になる
+  title: {
+    default: "Mikoto Nakamura — Portfolio",
+    template: "%s | Mikoto Nakamura",
+  },
+  description: `${profile.nameJa}のポートフォリオ。企業プロジェクト・自作アプリ・学校行事を通じて、好奇心で挑戦し過集中で形にする学生エンジニア。`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ja" className={`${sora.variable} ${noto.variable}`}>
-      <body>{children}</body>
+    // <head> のスクリプトが data-loader 属性を付けるため、html の属性差分は警告対象外にする
+    <html
+      lang="ja"
+      className={`${sora.variable} ${noto.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* 訪問済みなら初回ペイント前にローダーを非表示にする */}
+        <script dangerouslySetInnerHTML={{ __html: loaderInlineScript }} />
+      </head>
+      <body>
+        <GlitchLoader />
+        <ScrollProgress />
+        {/* Task 3–5 の共通UI（LiquidNav / GlitchLoader / Mosaic）の差し込み位置 */}
+        <LiquidNav />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

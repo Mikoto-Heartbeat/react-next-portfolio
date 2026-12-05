@@ -1,0 +1,224 @@
+/* ===== 共通 ===== */
+.nav {
+  position: fixed;
+  z-index: 50;
+  /* 閉状態の透明部分がページ操作を塞がないよう、子要素だけ操作を受け付ける */
+  pointer-events: none;
+  color: #d7fff3;
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgb(4 27 24 / 0.86);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 1px rgb(215 255 243 / 0.08) inset;
+  pointer-events: auto;
+}
+
+.menuBtn,
+.content {
+  pointer-events: auto;
+}
+
+.content {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+
+.track {
+  position: relative;
+}
+
+.links,
+.sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.links {
+  position: relative;
+  z-index: 2;
+}
+
+.link,
+.subLink,
+.menuBtn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #d7fff3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.link svg,
+.subLink svg,
+.menuBtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* 選択中アイコン：背景（#D7FFF3）は anchor 要素が担当し、文字色だけ反転する */
+.link[aria-current="page"] {
+  color: #041b18;
+}
+
+/* ホバー／キーボードフォーカス中はブロブの上に乗るので文字色を反転する */
+@media (hover: hover) {
+  .link:hover {
+    color: #041b18;
+  }
+}
+
+.link:focus-visible {
+  color: #041b18;
+}
+
+.link:focus-visible,
+.subLink:focus-visible,
+.menuBtn:focus-visible {
+  outline: 2px solid #d7fff3;
+  outline-offset: 3px;
+}
+
+.subLink:hover {
+  color: #ffffff;
+}
+
+/* ===== ブロブ ===== */
+.gooLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  filter: url(#goo);
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  /* 位置は JS の translate3d でアイコン中心へ合わせる */
+  top: -24px;
+  left: 50%;
+  margin-left: -24px;
+}
+
+.blobCore,
+.anchor {
+  background: #d7fff3;
+}
+
+.blobGlow {
+  z-index: 0;
+  background: transparent;
+  box-shadow:
+    0 0 12px rgb(215 255 243 / 0.55),
+    0 0 28px rgb(215 255 243 / 0.3),
+    0 0 56px rgb(215 255 243 / 0.15);
+}
+
+.svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ===== PC（≥769px）：左端の縦ピル ===== */
+@media (min-width: 769px) {
+  .nav {
+    left: 16px;
+    top: 7.5vh;
+    width: 72px;
+    height: 85vh;
+  }
+
+  .shape {
+    /* 初期は閉（上端 72px の円）。GSAP が描画前に同じ値で引き継ぐ */
+    clip-path: inset(0px 0px calc(100% - 72px) 0px round 36px);
+    transform-origin: 50% 36px;
+  }
+
+  .menuBtn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+  }
+
+  .content {
+    top: 72px;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding-top: 8px;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sub {
+    margin-top: auto;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ===== モバイル（≤768px）：下部固定バー ===== */
+@media (max-width: 768px) {
+  .nav {
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: calc(100% - 20px);
+    height: 72px;
+  }
+
+  .menuBtn,
+  .sub {
+    display: none;
+  }
+
+  .content {
+    inset: 0;
+    padding: 0 8px;
+  }
+
+  .track {
+    width: 100%;
+  }
+
+  .links {
+    width: 100%;
+    height: 72px;
+    justify-content: space-around;
+  }
+
+  .blob {
+    top: 50%;
+    left: -24px;
+    margin-left: 0;
+    margin-top: -24px;
+  }
+}

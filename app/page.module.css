@@ -1,0 +1,59 @@
+/* Home 下部の各ページ導線 */
+.explore {
+  padding: 120px 0;
+}
+
+.list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(215, 255, 243, 0.16);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 4px;
+  border-bottom: 1px solid rgba(215, 255, 243, 0.16);
+  color: #d7fff3;
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(22px, 3.2vw, 40px);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.link svg {
+  transition: transform 0.3s ease;
+}
+
+.link:hover {
+  opacity: 0.75;
+}
+
+.link:hover svg {
+  transform: translate(4px, -4px);
+}
+
+.link:focus-visible {
+  outline: 2px solid #d7fff3;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .explore {
+    padding: 80px 0;
+  }
+
+  .link {
+    padding: 18px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link svg {
+    transition: none;
+  }
+}

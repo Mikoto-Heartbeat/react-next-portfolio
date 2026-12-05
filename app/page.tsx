@@ -1,33 +1,39 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { About } from "@/components/About";
-import { Activities } from "@/components/Activities";
-import { Contact } from "@/components/Contact";
 import { ExpandSection } from "@/components/ExpandSection";
-import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Nav } from "@/components/Nav";
 import { ParallaxBand } from "@/components/ParallaxBand";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Skills } from "@/components/Skills";
-import { Traits } from "@/components/Traits";
-import { Works } from "@/components/Works";
+import { navItems } from "@/data/portfolio";
+import styles from "./page.module.css";
+
+// Home 以外の各ページへの導線（Task 5 で TransitionLink に差し替え）
+const pageLinks = navItems.filter((item) => item.href !== "/");
 
 export default function HomePage() {
   return (
     <>
-      <ScrollProgress />
-      <Nav />
-      <main>
-        <Hero />
-        <ExpandSection />
-        <About />
-        <Traits />
-        <Works />
-        <ParallaxBand />
-        <Skills />
-        <Activities />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <ExpandSection />
+      <About />
+      <ParallaxBand />
+      <section className={styles.explore} aria-labelledby="explore-title">
+        <div className="wrap">
+          <div className="eyebrow" id="explore-title">
+            Explore
+          </div>
+          <ul className={styles.list}>
+            {pageLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={styles.link}>
+                  <span>{item.label}</span>
+                  <ArrowUpRight aria-hidden size={20} strokeWidth={1.6} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }
