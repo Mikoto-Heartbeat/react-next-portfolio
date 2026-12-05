@@ -6,6 +6,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
+import { ArrowRight } from "lucide-react";
 import { animalOf, toBirthday } from "@/lib/animals";
 import {
   MAX_MESSAGE,
@@ -295,7 +296,13 @@ export function FutureSelf() {
               className={styles.send}
               disabled={loading || !text.trim()}
             >
-              {loading ? "1年後から届いています…" : "1年後の自分に送る →"}
+              {loading ? (
+                "1年後から届いています…"
+              ) : (
+                <>
+                  1年後の自分に送る <ArrowRight size={16} aria-hidden="true" />
+                </>
+              )}
             </button>
           </div>
           {error ? (

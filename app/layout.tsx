@@ -5,6 +5,8 @@ import { Footer } from "@/components/Footer";
 import { GlitchLoader, loaderInlineScript } from "@/components/GlitchLoader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { LiquidNav } from "@/components/nav/LiquidNav";
+import MosaicTransition from "@/components/transition/MosaicTransition";
+import { TransitionProvider } from "@/components/transition/TransitionProvider";
 import { profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -47,10 +49,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <GlitchLoader />
         <ScrollProgress />
-        {/* Task 3–5 の共通UI（LiquidNav / GlitchLoader / Mosaic）の差し込み位置 */}
-        <LiquidNav />
-        <main id="main">{children}</main>
-        <Footer />
+        {/* ページ遷移のモザイク演出。内部リンクは TransitionLink 経由でここを通る */}
+        <TransitionProvider>
+          <MosaicTransition />
+          <LiquidNav />
+          <main id="main">{children}</main>
+          <Footer />
+        </TransitionProvider>
       </body>
     </html>
   );

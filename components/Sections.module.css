@@ -163,13 +163,13 @@
   scroll-margin-top: 100px;
 }
 
-/* リンク先の作品を一瞬ハイライト */
-.work:target .workFrame {
-  animation: workPulse 2.4s ease-out 0.3s;
+/* ハッシュで飛んできた作品を一瞬ハイライト（Works.tsx が 1.6s だけ付ける） */
+.highlight .workFrame {
+  animation: workPulse 1.6s ease-out;
 }
 
-.work:target .workTitle {
-  animation: titleFlash 2.4s ease-out 0.3s;
+.highlight .workTitle {
+  animation: titleFlash 1.6s ease-out;
 }
 
 @keyframes workPulse {
@@ -285,14 +285,18 @@
 
 .more {
   display: inline-flex;
+  align-items: center;
   gap: 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
   margin-top: 26px;
   font-family: var(--display);
   font-weight: 600;
   font-size: 0.88rem;
   color: var(--turq);
   border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
+  padding: 0 0 2px;
   transition: gap 0.3s;
 }
 
@@ -595,13 +599,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marqueeTrack,
-  .work:target .workFrame,
-  .work:target .workTitle {
+  .highlight .workFrame,
+  .highlight .workTitle {
     animation: none;
   }
 
   /* 動きの代わりに静的な枠でリンク先を示す */
-  .work:target .workFrame {
+  .highlight .workFrame {
     outline: 3px solid var(--mint);
     outline-offset: 6px;
   }

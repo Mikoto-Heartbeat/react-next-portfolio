@@ -1,0 +1,184 @@
+/* ケーススタディパネル：カードから FLIP で広がる全画面ダイアログ */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 800; /* ナビ(50)より上、モザイク遷移(900)より下 */
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 27, 24, 0.72);
+}
+
+.panel {
+  position: absolute;
+  inset: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+  background: #041b18;
+  color: #d7fff3;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.6);
+  will-change: transform;
+}
+
+.close {
+  position: sticky;
+  top: 18px;
+  float: right;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 18px 18px 0 0;
+  border: 1px solid rgba(215, 255, 243, 0.3);
+  border-radius: 999px;
+  background: rgba(4, 27, 24, 0.7);
+  color: #d7fff3;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.close:hover {
+  opacity: 0.75;
+}
+
+.close:focus-visible {
+  outline: 2px solid #d7fff3;
+  outline-offset: 3px;
+}
+
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px) clamp(48px, 8vw, 96px);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 84px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.body {
+  margin-top: clamp(28px, 5vw, 56px);
+}
+
+.num {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 10px 0 6px;
+}
+
+.jp {
+  color: var(--mint);
+  font-weight: 500;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: clamp(32px, 5vw, 56px) 0 0;
+}
+
+.story dt {
+  font-family: var(--display);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+
+.story dd {
+  margin: 0;
+  line-height: 1.9;
+  color: rgba(215, 255, 243, 0.86);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.tags span {
+  font-family: var(--display);
+  font-size: 0.74rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 255, 243, 0.3);
+}
+
+.traits {
+  margin-top: 28px;
+}
+
+.traitsLabel {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(215, 255, 243, 0.7);
+  margin-bottom: 10px;
+}
+
+.traitLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.traitLinks a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(143, 230, 221, 0.18);
+  color: #d7fff3;
+  transition: background 0.3s;
+}
+
+.traitLinks a:hover {
+  background: rgba(143, 230, 221, 0.36);
+}
+
+.demo {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(32px, 5vw, 56px);
+  border-top: 1px solid rgba(215, 255, 243, 0.18);
+}
+
+/* モバイル：余白なしの全画面 */
+@media (max-width: 768px) {
+  .panel {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    margin-top: 76px;
+  }
+}

@@ -1,0 +1,29 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* ナビ(50)・進捗バー(100)より上、ローダー(1000)より下 */
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  pointer-events: all;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* 隣接マスの継ぎ目に隙間が見えないよう少し重ねる */
+  margin: -0.5px;
+  background: #041b18;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.hex {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #d7fff3;
+  opacity: 0;
+  will-change: opacity;
+}

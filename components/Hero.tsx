@@ -9,6 +9,7 @@ import {
   useScrollFrame,
   type ScrollState,
 } from "@/hooks/useScrollFrame";
+import TransitionLink from "@/components/transition/TransitionLink";
 import styles from "./Hero.module.css";
 
 const WAVE_BASE_Y = -8;
@@ -142,12 +143,12 @@ export function Hero() {
         </h1>
         <p className={styles.sub}>{profile.heroLead}</p>
         <div className={styles.row}>
-          <a href="/works" className={`${styles.btn} ${styles.primary}`}>
+          <TransitionLink href="/works" className={`${styles.btn} ${styles.primary}`}>
             View Works →
-          </a>
-          <a href="/contact" className={`${styles.btn} ${styles.ghost}`}>
+          </TransitionLink>
+          <TransitionLink href="/contact" className={`${styles.btn} ${styles.ghost}`}>
             Get in touch
-          </a>
+          </TransitionLink>
         </div>
       </div>
 

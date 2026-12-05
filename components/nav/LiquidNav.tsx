@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import TransitionLink from "@/components/transition/TransitionLink";
 import { usePathname } from "next/navigation";
 import {
   useCallback,
@@ -43,6 +43,8 @@ const MOBILE_QUERY = "(max-width: 768px)";
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 // ブロブ変形の基準となる速度上限（px/フレーム）
 const VELOCITY_CAP = 28;
+// アイコンからポインターが離れてから、ブロブを現在ページへ戻すまでの猶予（ms）
+const HOVER_RELEASE_DELAY = 450;
 // PC の閉状態（上端 72px の円）と開状態のクリップ
 const CLIP_CIRCLE = "inset(0px 0px calc(100% - 72px) 0px round 36px)";
 const CLIP_FULL = "inset(0px 0px calc(0% - 0px) 0px round 36px)";
@@ -87,18 +89,18 @@ type NavLinkProps = {
 
 /**
  * ページ内リンクの生成はここ1か所に集約する。
- * Task 5 で TransitionLink に差し替えるときはこのコンポーネントだけを変更する。
+ * Task 5 で TransitionLink（モザイク遷移付き）に差し替え済み。
  */
 function NavLink({ href, ariaLabel, current, children, ...rest }: NavLinkProps) {
   return (
-    <Link
+    <TransitionLink
       href={href}
       aria-label={ariaLabel}
       aria-current={current ? "page" : undefined}
       {...rest}
     >
       {children}
-    </Link>
+    </TransitionLink>
   );
 }
 
@@ -125,6 +127,18 @@ export function LiquidNav() {
   const tapRef = useRef<NavHref | null>(null);
   const pathnameRef = useRef(pathname);
   const isMobileRef = useRef(isMobile);
+  // hover 解除を遅らせるタイマー（隙間を通過しただけで戻らないようにする）
+  const hoverReleaseRef = useRef<number | null>(null);
+
+  const cancelHoverRelease = useCallback(() => {
+    if (hoverReleaseRef.current !== null) {
+      window.clearTimeout(hoverReleaseRef.current);
+      hoverReleaseRef.current = null;
+    }
+  }, []);
+
+  // アンマウント時にタイマーを破棄する
+  useEffect(() => cancelHoverRelease, [cancelHoverRelease]);
 
   const spring = useSpring({ stiffness: 0.05, damping: 0.78, reduced });
 
@@ -338,13 +352,20 @@ export function LiquidNav() {
                     current={current}
                     onPointerEnter={(e) => {
                       if (e.pointerType !== "mouse") return;
+                      // 別アイコンへ移ったら解除予約を取り消して即追従
+                      cancelHoverRelease();
                       hoverRef.current = item.href;
                       retarget();
                     }}
                     onPointerLeave={(e) => {
                       if (e.pointerType !== "mouse") return;
-                      hoverRef.current = null;
-                      retarget();
+                      // 少し離れただけでは戻さず、猶予後も触れていなければ戻す
+                      cancelHoverRelease();
+                      hoverReleaseRef.current = window.setTimeout(() => {
+                        hoverReleaseRef.current = null;
+                        hoverRef.current = null;
+                        retarget();
+                      }, HOVER_RELEASE_DELAY);
                     }}
                     onPointerDown={(e) => {
                       // タッチ／ペンのタップ時のみブロブを移動する
