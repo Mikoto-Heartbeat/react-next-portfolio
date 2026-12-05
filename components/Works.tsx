@@ -1,4 +1,4 @@
-import { projects } from "@/data/portfolio";
+import { projects, traitNameById } from "@/data/portfolio";
 import { ParallaxImage } from "./ParallaxImage";
 import { Reveal } from "./Reveal";
 import styles from "./Sections.module.css";
@@ -19,6 +19,7 @@ export function Works() {
         {projects.map((project, index) => (
           <article
             key={project.id}
+            id={project.id}
             className={
               index % 2 === 1 ? `${styles.work} ${styles.flip}` : styles.work
             }
@@ -34,6 +35,14 @@ export function Works() {
 
             <Reveal delay={1}>
               <div className={styles.num}>{project.num}</div>
+              {/* この作品が裏付けている人柄の特徴 */}
+              <div className={styles.traitTags}>
+                {project.traits.map((id) => (
+                  <a key={id} href="#traits">
+                    # {traitNameById[id]}
+                  </a>
+                ))}
+              </div>
               <h3 className={styles.workTitle}>{project.title}</h3>
               <div className={styles.jp}>{project.jp}</div>
               <p className={styles.workText}>{project.description}</p>

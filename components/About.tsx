@@ -22,9 +22,9 @@ export function About() {
           </Reveal>
           <Reveal delay={1}>
             <h2 className="title">
-              考え抜いて、
+              弱点も、
               <br />
-              動くものにする。
+              つくる理由になる。
             </h2>
           </Reveal>
           {aboutParagraphs.map((text) => (

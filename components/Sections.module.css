@@ -44,6 +44,98 @@
   color: #4a6e72;
 }
 
+/* ---------- Traits ---------- */
+.traits {
+  padding: clamp(90px, 12vw, 160px) 0;
+}
+
+.traitGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: clamp(40px, 6vw, 70px);
+}
+
+.trait {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 34px 32px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
+}
+
+.trait:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -32px rgba(4, 58, 64, 0.45);
+}
+
+.traitHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--display);
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.traitNo {
+  color: var(--turq2);
+}
+
+.traitEn {
+  color: #7a9a9d;
+  text-transform: uppercase;
+}
+
+.traitName {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  margin: 14px 0 12px;
+  color: var(--deep);
+}
+
+.traitText {
+  color: #2f5256;
+  font-size: 0.94rem;
+  flex: 1;
+}
+
+.evidence {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.evidenceLabel {
+  font-size: 0.74rem;
+  color: #7a9a9d;
+  width: 100%;
+}
+
+.evidenceLink {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--turq);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: color 0.3s;
+}
+
+.evidenceLink:hover {
+  color: var(--deep);
+}
+
 /* ---------- Works ---------- */
 .works {
   background: var(--mist);
@@ -64,6 +156,73 @@
 
 .work:last-child {
   margin-bottom: 0;
+}
+
+/* Traits の根拠リンクから飛んできたとき、固定ナビに隠れない位置で止める */
+.work {
+  scroll-margin-top: 100px;
+}
+
+/* リンク先の作品を一瞬ハイライト */
+.work:target .workFrame {
+  animation: workPulse 2.4s ease-out 0.3s;
+}
+
+.work:target .workTitle {
+  animation: titleFlash 2.4s ease-out 0.3s;
+}
+
+@keyframes workPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(143, 230, 221, 0.9),
+      0 40px 80px -30px rgba(4, 58, 64, 0.45);
+  }
+  40% {
+    box-shadow:
+      0 0 0 14px rgba(143, 230, 221, 0.55),
+      0 40px 80px -30px rgba(4, 58, 64, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 28px rgba(143, 230, 221, 0),
+      0 40px 80px -30px rgba(4, 58, 64, 0.45);
+  }
+}
+
+@keyframes titleFlash {
+  0%,
+  50% {
+    color: var(--turq);
+  }
+  100% {
+    color: inherit;
+  }
+}
+
+/* 作品に付く人柄タグ（クリックで Traits へ戻る） */
+.traitTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.traitTags a {
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(143, 230, 221, 0.35);
+  color: var(--deep);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.traitTags a:hover {
+  background: var(--turq);
+  color: #fff;
 }
 
 .flip {
@@ -243,7 +402,7 @@
   color: #fff;
 }
 
-/* ---------- Experience ---------- */
+/* ---------- Activities ---------- */
 .exp {
   background: var(--deep);
   color: #fff;
@@ -423,7 +582,8 @@
     order: 0;
   }
 
-  .skillGrid {
+  .skillGrid,
+  .traitGrid {
     grid-template-columns: 1fr;
   }
 
@@ -434,7 +594,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
+  .marqueeTrack,
+  .work:target .workFrame,
+  .work:target .workTitle {
     animation: none;
+  }
+
+  /* 動きの代わりに静的な枠でリンク先を示す */
+  .work:target .workFrame {
+    outline: 3px solid var(--mint);
+    outline-offset: 6px;
+  }
+
+  .trait:hover {
+    transform: none;
   }
 }

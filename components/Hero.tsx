@@ -78,9 +78,9 @@ export function Hero() {
           {profile.role} — Portfolio {profile.year}
         </span>
         <h1 className={styles.heading}>
-          Crafting AI
+          Curious enough
           <br />
-          that feels <em>human.</em>
+          to <em>build it.</em>
         </h1>
         <p className={styles.sub}>{profile.heroLead}</p>
         <div className={styles.row}>

@@ -61,11 +61,11 @@ export function ExpandSection() {
     <section ref={rootRef} className={styles.expand}>
       <div className={styles.sticky}>
         <div ref={headRef} className={styles.head}>
-          <span className="eyebrow">Philosophy</span>
+          <span className="eyebrow">Mindset</span>
           <h2>
-            小さな一歩が、
+            気になったら、
             <br />
-            大きな知能になる。
+            もう作り始めている。
           </h2>
         </div>
 
@@ -86,12 +86,12 @@ export function ExpandSection() {
 
         <div ref={copyRef} className={`wrap ${styles.copy}`}>
           <div className={styles.big}>
-            Research × Engineering
+            Challenge × Deep Focus
             <br />
-            for real-world impact.
+            — build to overcome.
           </div>
           <p>
-            モデルの精度だけでなく、レイテンシ、コスト、運用のしやすさまで。技術と人の間をつなぐ設計を大切にしています。
+            挑戦して、没頭して、苦手は作って乗り越える。好奇心から始まったものづくりを、毎日使える形まで仕上げます。
           </p>
         </div>
       </div>

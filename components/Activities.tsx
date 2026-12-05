@@ -1,23 +1,23 @@
-import { experience } from "@/data/portfolio";
+import { activities } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 import styles from "./Sections.module.css";
 
-export function Experience() {
+export function Activities() {
   return (
-    <section className={styles.exp} id="experience">
+    <section className={styles.exp} id="activities">
       <div className="wrap">
         <Reveal>
-          <div className={`eyebrow ${styles.expEyebrow}`}>Experience</div>
+          <div className={`eyebrow ${styles.expEyebrow}`}>Activities</div>
         </Reveal>
         <Reveal delay={1}>
-          <h2 className="title">Journey</h2>
+          <h2 className="title">Beyond Code</h2>
         </Reveal>
 
         <div className={styles.timeline}>
-          {experience.map((item) => (
-            <Reveal key={item.period}>
+          {activities.map((item) => (
+            <Reveal key={item.title}>
               <div className={styles.row}>
-                <div className={styles.year}>{item.period}</div>
+                <div className={styles.year}>{item.label}</div>
                 <div>
                   <h4>{item.title}</h4>
                   <small>{item.org}</small>
