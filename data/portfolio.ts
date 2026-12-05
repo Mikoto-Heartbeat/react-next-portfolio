@@ -22,7 +22,7 @@ export const profile = {
     "スーパーAIエンジニア専攻 中村命音。気になったら挑戦し、始めたら止まらない。苦手からは目をそらさない。正面から向き合い、自分に合うやり方を手でつくって、乗り越えてきました。",
   email: "ktc26a31k0003@edu.kyoto-tech.ac.jp",
   socials: [
-    { label: "GITHUB", href: "https://github.com" },
+    { label: "GITHUB", href: "https://github.com/Mikoto-Heartbeat" },
   ],
 } as const;
 

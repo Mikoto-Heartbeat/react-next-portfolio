@@ -226,6 +226,7 @@
   - Traits から `/works#id` へのリンク
 - macOS の「視差効果を減らす」設定（reduced-motion）を ON にして確認する
 
-## 10. 未確定事項
-- GitHub の URL は、現在 `https://github.com` のプレースホルダになっている。正しいアカウント URL をもらって差し替える。もらえるまではプレースホルダのまま実装する
-- メールアドレスは `profile.email`（学校のアドレス）を使う
+## 10. 確定事項（追記）
+- GitHub: https://github.com/Mikoto-Heartbeat
+- メールは `profile.email`（学校アドレス）を使う
+- 設計書全体はユーザー承認済み（2026-12-05）
