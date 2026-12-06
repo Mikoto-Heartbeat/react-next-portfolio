@@ -92,7 +92,7 @@ export const projects: Project[] = [
       "視覚が弱った高齢者向けのアプリ。薬の箱を画像認識し、何の薬かを Azure Speech で音声で伝えます。",
     tags: ["Azure Speech", "画像認識", "アクセシビリティ"],
     traits: ["challenge", "curiosity"],
-    photo: { src: unsplash("photo-1584308666744-24d5c474f2ae"), alt: "薬のシート" },
+    photo: { src:"/images/Eyesapo.png", alt: "アイサポ" },
     caseStudy: {
       challenge: "視覚が弱った高齢者は、手元の薬が何の薬なのかを一人で確かめるのが難しい。",
       approach: "薬の箱を画像認識で読み取り、何の薬かを Azure Speech で音声にして伝える流れを組み立てました。",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
       "人工筋肉「エアサポ」を、子育ての負担を軽くするために使えないか。触ったことのない分野でしたが、調べて試すところから企画を形にしました。",
     tags: ["人工筋肉", "プロトタイピング", "企画"],
     traits: ["challenge", "curiosity"],
-    photo: { src: unsplash("photo-1476703993599-0035a21b17a9"), alt: "母と子ども" },
+    photo: { src: "/images/nke.png", alt: "母と子ども" },
     caseStudy: {
       challenge: "人工筋肉エアサポの用途は BtoB 向けに限られていて、一般の消費者には合っていなかった。",
       approach: "技術を調べて試し、子育ての場面と照らし合わせて、「育児 × エアサポ」という使い方を提案しました。",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "授業「Python基礎」で制作。管理と継続を支えるアプリで、オリジナルキャラクター「ダイア」が毎日の記録に伴走します。",
     tags: ["Python", "管理・継続", "キャラクター"],
     traits: ["manage", "focus"],
-    photo: { src: unsplash("photo-1484480974693-6ca0a78fb36b"), alt: "チェックリスト" },
+    photo: { src: "/images/Dia-CharacterSeat.png", alt: "Dia" },
     caseStudy: {
       challenge: "予定やタスクの管理が苦手で、どんな管理方法も続かなかった。",
       approach: "一人だと続かないなら、隣で見守る相棒を作ればいい。オリジナルキャラ「ダイア」が伴走し、記録と継続を支える仕組みにしました。",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
       "授業「UI/UX基礎」で制作。.txt や .md のノートを入れるだけで、公開情報と半自動で照合した正しい問題集を作れる、完全無料の学習アプリです。",
     tags: ["UI/UX", "学習支援", "完全無料"],
     traits: ["manage", "focus"],
-    photo: { src: unsplash("photo-1434030216411-0b793f4b4173"), alt: "勉強するノート" },
+    photo: { src: "/images/hukusyu-kuesuto.png", alt: "復習クエスト" },
     caseStudy: {
       challenge: "企業プロジェクトに時間を取られ、授業の復習に使える時間が足りなかった。",
       approach: ".txt / .md のノートを投入すると、内容を公開情報と半自動で照合し、正しい問題集を生成する仕組みにしました。",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       "個人制作。不思議なダンジョン風のゲームを進みながら、実際のセキュリティ上の脅威に向き合います。興味から調べ始めたら止まらなくなり、そのまま作品になりました。",
     tags: ["セキュリティ", "ゲーム制作", "個人制作"],
     traits: ["curiosity", "focus"],
-    photo: { src: unsplash("photo-1526374965328-7f61d4dc18c5"), alt: "緑のコードの雨" },
+    photo: { src: "/images/Lost-Archive.png", alt: "ロストアーカイブ" },
     caseStudy: {
       challenge: "セキュリティが大切だと言われても、自分ごととして実感できなかった。",
       approach: "不思議なダンジョン風のゲームに、実際にある脅威を仕掛けとして落とし込み、遊びながら向き合える構成にしました。",
@@ -172,7 +172,7 @@ export const projects: Project[] = [
       "授業「Web基礎」で制作。「自分という人間」を証明するため、学校生活での活動を裏付けとして掲載したサイトです。未来の自分と話せる FutureSelf には Gemini API を実装しました。",
     tags: ["Next.js", "Gemini API", "GSAP"],
     traits: ["challenge", "focus"],
-    photo: { src: unsplash("photo-1518770660439-4636190af475"), alt: "回路基板のクローズアップ" },
+    photo: { src: "/images/portfolio.png", alt: "ポートフォリオサイト" },
     caseStudy: {
       challenge: "作品を並べるだけでは、「自分という人間」までは伝わらない。",
       approach:
