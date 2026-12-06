@@ -42,12 +42,13 @@ export function ExpandSection() {
     const e = easeInOutCubic(clamp(p / 0.62));
 
     const small = window.innerWidth <= 900;
-    const insetY = (small ? 30 : 26) * (1 - e);
+    const insetTop = (small ? 42 : 40) * (1 - e);
+    const insetBottom = (small ? 14 : 16) * (1 - e);
     const insetX = (small ? 8 : 30) * (1 - e);
-    media.style.clipPath = `inset(${insetY}% ${insetX}% round ${28 * (1 - e)}px)`;
+    media.style.clipPath = `inset(${insetTop}% ${insetX}% ${insetBottom}% round ${28 * (1 - e)}px)`;
     img.style.transform = `scale(${1.55 - 0.55 * e})`;
 
-    head.style.opacity = String(1 - clamp(e * 2.2));
+    head.style.opacity = String(1 - clamp(e * 4));
     head.style.transform = `translate3d(0, ${-e * 120}px, 0)`;
 
     const c = clamp((p - 0.58) / 0.25);

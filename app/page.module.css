@@ -1,59 +1,149 @@
-/* Home 下部の各ページ導線 */
+/* ===== Home 下部の各ページ導線 ===== */
+/* 他セクション（Traits / Skills / Activities）と同じ配色・書体・余白で揃える */
 .explore {
-  padding: 120px 0;
+  background: var(--mist);
+  padding: clamp(90px, 12vw, 160px) 0;
 }
 
 .list {
   list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  border-top: 1px solid rgba(215, 255, 243, 0.16);
+  margin-top: clamp(40px, 6vw, 70px);
+  border-top: 1px solid var(--line);
 }
 
+/* 1行：番号 / ページ名 / 日本語の補足 / 矢印 */
 .link {
-  display: flex;
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr 52px;
   align-items: center;
-  justify-content: space-between;
-  padding: 24px 4px;
-  border-bottom: 1px solid rgba(215, 255, 243, 0.16);
-  color: #d7fff3;
-  font-family: var(--font-sora), sans-serif;
-  font-size: clamp(22px, 3.2vw, 40px);
+  gap: 24px;
+  padding: 30px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--deep);
+  transition:
+    padding 0.4s,
+    background 0.4s;
+}
+
+.no {
+  font-family: var(--display);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.3s ease;
+  letter-spacing: 0.2em;
+  color: var(--turq2);
 }
 
-.link svg {
-  transition: transform 0.3s ease;
+.label {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: color 0.4s;
 }
 
-.link:hover {
-  opacity: 0.75;
+.note {
+  font-size: 0.92rem;
+  color: #4a6e72;
 }
 
-.link:hover svg {
-  transform: translate(4px, -4px);
+/* 矢印は丸いボタン風。ホバーでターコイズに塗られて右上へ動く */
+.arrow {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--turq);
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    color 0.4s,
+    transform 0.4s;
+}
+
+.arrow svg {
+  transition: transform 0.4s;
+}
+
+/* Activities の行と同じく、ホバーで少し右へ寄せてミントのグラデーションを敷く */
+@media (hover: hover) {
+  .link:hover {
+    padding-left: 22px;
+    background: linear-gradient(90deg, rgba(143, 230, 221, 0.35), transparent);
+  }
+
+  .link:hover .label {
+    color: var(--turq);
+  }
+
+  .link:hover .arrow {
+    background: var(--turq);
+    border-color: var(--turq);
+    color: #fff;
+    box-shadow: 0 18px 36px -18px rgba(4, 58, 64, 0.6);
+  }
+
+  .link:hover .arrow svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .link:focus-visible {
-  outline: 2px solid #d7fff3;
+  outline: 2px solid var(--turq);
   outline-offset: 4px;
+  border-radius: 4px;
 }
 
+/* ===== モバイル ===== */
 @media (max-width: 768px) {
-  .explore {
-    padding: 80px 0;
+  .link {
+    grid-template-columns: 40px 1fr 44px;
+    grid-template-areas:
+      "no label arrow"
+      "no note arrow";
+    gap: 2px 14px;
+    padding: 22px 4px;
   }
 
-  .link {
-    padding: 18px 4px;
+  .no {
+    grid-area: no;
+    align-self: start;
+    padding-top: 0.5em;
+  }
+
+  .label {
+    grid-area: label;
+  }
+
+  .note {
+    grid-area: note;
+    font-size: 0.82rem;
+  }
+
+  .arrow {
+    grid-area: arrow;
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .link,
-  .link svg {
+  .label,
+  .arrow,
+  .arrow svg {
     transition: none;
+  }
+
+  .link:hover {
+    padding-left: 8px;
+  }
+
+  .link:hover .arrow svg {
+    transform: none;
   }
 }

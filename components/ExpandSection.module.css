@@ -16,7 +16,7 @@
 
 .head {
   position: absolute;
-  top: 13vh;
+  top: 9vh;
   left: 0;
   right: 0;
   text-align: center;
@@ -38,14 +38,14 @@
 .media {
   position: absolute;
   inset: 0;
-  clip-path: inset(26% 30% round 28px);
+  clip-path: inset(40% 30% 16% round 28px);
   background: var(--deep);
   will-change: clip-path;
 }
 
 @media (max-width: 900px) {
   .media {
-    clip-path: inset(30% 8% round 22px);
+    clip-path: inset(42% 8% 14% round 22px);
   }
 }
 
