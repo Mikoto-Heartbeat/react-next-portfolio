@@ -19,10 +19,8 @@ import {
   House,
   LayoutGrid,
   Mail,
-  Menu,
   Sparkles,
   Wrench,
-  X,
   type LucideIcon,
 } from "lucide-react";
 import { navItems, profile, type NavHref } from "@/data/portfolio";
@@ -48,6 +46,11 @@ const HOVER_RELEASE_DELAY = 450;
 // PC の閉状態（上端 72px の円）と開状態のクリップ
 const CLIP_CIRCLE = "inset(0px 0px calc(100% - 72px) 0px round 36px)";
 const CLIP_FULL = "inset(0px 0px calc(0% - 0px) 0px round 36px)";
+/** 開き具合 p（0=円、1=全開）からクリップを作る */
+const clipAt = (p: number) => {
+  const r = 1 - p;
+  return `inset(0px 0px calc(${r * 100}% - ${r * 72}px) 0px round 36px)`;
+};
 
 const githubHref = profile.socials.find((s) => s.label === "GITHUB")?.href;
 
@@ -110,6 +113,7 @@ export function LiquidNav() {
   const reduced = useMediaQuery(REDUCED_QUERY);
   const [open, setOpen] = useState(false);
 
+  const navRef = useRef<HTMLElement>(null);
   const shapeRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -118,7 +122,8 @@ export function LiquidNav() {
   const glowRef = useRef<HTMLSpanElement>(null);
   const anchorRef = useRef<HTMLSpanElement>(null);
   const itemRefs = useRef(new Map<NavHref, HTMLLIElement>());
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  // PC の開閉アニメを起動する関数（モバイル／reduced-motion では null）
+  const animateRef = useRef<((toOpen: boolean) => void) | null>(null);
   const openRef = useRef(open);
 
   // ブロブの目標を決めるための一時状態（再レンダーを避けるため ref で持つ）
@@ -149,9 +154,17 @@ export function LiquidNav() {
     const track = trackRef.current;
     const el = href ? itemRefs.current.get(href) : undefined;
     if (!track || !el) return null;
-    const t = track.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    return isMobileRef.current ? r.left - t.left + r.width / 2 : r.top - t.top + r.height / 2;
+    // 開閉アニメ中は nav 全体が scale で揺れるため、getBoundingClientRect ではなく
+    // transform の影響を受けない offset 系でトラック内の座標を求める
+    const mobile = isMobileRef.current;
+    let offset = 0;
+    let node: HTMLElement | null = el;
+    while (node && node !== track) {
+      offset += mobile ? node.offsetLeft : node.offsetTop;
+      node = node.offsetParent as HTMLElement | null;
+    }
+    if (node !== track) return null;
+    return offset + (mobile ? el.offsetWidth : el.offsetHeight) / 2;
   }, []);
 
   /** hover、tap、focus、現在ページ の優先順で目標を決めてばねに渡す */
@@ -217,11 +230,12 @@ export function LiquidNav() {
     return () => ro.disconnect();
   }, [isMobile, retarget]);
 
-  // PC の形成アニメ：円、横伸び、縦伸び、アイコン fade-in の順
+  // PC の開閉アニメ：ゼリーのように溜め→伸び→着地でぷるんと揺れる
   useEffect(() => {
+    const nav = navRef.current;
     const shape = shapeRef.current;
     const content = contentRef.current;
-    if (!shape || !content) return;
+    if (!nav || !shape || !content) return;
 
     const mm = gsap.matchMedia();
     mm.add(
@@ -230,60 +244,123 @@ export function LiquidNav() {
         const { desktop, reduce } = ctx.conditions ?? {};
         if (!desktop) {
           // モバイルは常時表示なので GSAP の状態を持たない
-          timelineRef.current = null;
+          animateRef.current = null;
           return;
         }
 
         if (reduce) {
-          // reduced-motion：タイムラインを作らず状態を即時に切り替える
-          timelineRef.current = null;
-          gsap.set(shape, {
-            clipPath: openRef.current ? CLIP_FULL : CLIP_CIRCLE,
-            scaleX: 1,
-            scaleY: 1,
-          });
+          // reduced-motion：アニメを作らず状態を即時に切り替える
+          animateRef.current = null;
+          gsap.set(shape, { clipPath: openRef.current ? CLIP_FULL : CLIP_CIRCLE });
           gsap.set(content, { autoAlpha: openRef.current ? 1 : 0 });
           return;
         }
 
-        const tl = gsap.timeline({ paused: true });
-        tl.fromTo(
-          shape,
-          { clipPath: CLIP_CIRCLE, scaleX: 1, scaleY: 1 },
-          { scaleX: 1.35, scaleY: 0.85, duration: 0.2, ease: "power2.out" },
-        )
-          .to(shape, {
-            clipPath: CLIP_FULL,
-            scaleX: 1,
-            scaleY: 1,
-            duration: 0.45,
-            ease: "power3.inOut",
-          })
-          .fromTo(
-            content,
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.25, ease: "power1.out" },
-            "-=0.1",
-          );
-        // 切替時点の開閉状態に合わせて初期位置を決める
-        tl.progress(openRef.current ? 1 : 0);
-        timelineRef.current = tl;
+        const icons = content.querySelectorAll<HTMLElement>(
+          `.${styles.link}, .${styles.subLink}`,
+        );
+        // クリップは文字列補間に頼らず、開き具合 p を数値で動かして組み立てる
+        const clip = { p: openRef.current ? 1 : 0 };
+        const applyClip = () => {
+          shape.style.clipPath = clipAt(clip.p);
+        };
+        // 揺れの支点は上端の円の中心（閉じた円がその場でぷるんと揺れる）
+        gsap.set(nav, { transformOrigin: "50% 36px" });
+        gsap.set(content, { autoAlpha: openRef.current ? 1 : 0 });
+        applyClip();
+
+        let state = openRef.current;
+        let tl: gsap.core.Timeline | null = null;
+
+        const build = (toOpen: boolean) => {
+          tl?.kill();
+          tl = gsap.timeline();
+
+          if (toOpen) {
+            tl
+              // 溜め：ぎゅっと押し縮む
+              .to(nav, { scaleX: 0.86, scaleY: 0.86, duration: 0.13, ease: "power2.in" })
+              // 細く伸びながら下へ流れ落ちる
+              .to(nav, { scaleX: 0.93, scaleY: 1, duration: 0.22, ease: "power2.out" })
+              .to(
+                clip,
+                { p: 1, duration: 0.5, ease: "power3.inOut", onUpdate: applyClip },
+                "<",
+              )
+              // 着地：縦横が交互に入れ替わりながら減衰する、ぷるるん
+              .to(nav, {
+                keyframes: {
+                  // 縦に伸びる時は横が細り、縦が縮む時は横に膨らむ（体積を保つ）
+                  scaleY: [1.05, 0.965, 1.02, 0.992, 1],
+                  scaleX: [0.95, 1.04, 0.985, 1.005, 1],
+                  easeEach: "sine.inOut",
+                },
+                duration: 0.85,
+              })
+              // 中身はアイコンが弾むように順番に現れる
+              .set(content, { autoAlpha: 1 }, 0.42)
+              .fromTo(
+                icons,
+                { autoAlpha: 0, scale: 0.3, y: -10 },
+                {
+                  autoAlpha: 1,
+                  scale: 1,
+                  y: 0,
+                  duration: 0.7,
+                  ease: "elastic.out(1, 0.55)",
+                  stagger: 0.035,
+                },
+                0.42,
+              );
+          } else {
+            tl
+              // アイコンは下から順に縮んで消える
+              .to(icons, {
+                autoAlpha: 0,
+                scale: 0.5,
+                duration: 0.16,
+                ease: "power2.in",
+                stagger: { each: 0.015, from: "end" },
+              })
+              .set(content, { autoAlpha: 0 })
+              // 上へ引っ張られて細く伸びる
+              .to(nav, { scaleX: 0.92, scaleY: 1.03, duration: 0.14, ease: "power2.out" }, 0.08)
+              // 一気に縮み上がって円へ戻る
+              .to(clip, { p: 0, duration: 0.42, ease: "power3.in", onUpdate: applyClip }, 0.16)
+              .to(nav, { scaleX: 1, scaleY: 1, duration: 0.42, ease: "power3.in" }, 0.16)
+              // 円に戻った反動でぷるんと揺れる
+              .to(nav, {
+                keyframes: {
+                  scaleX: [1.17, 0.91, 1.06, 0.98, 1],
+                  scaleY: [0.85, 1.08, 0.96, 1.015, 1],
+                  easeEach: "sine.inOut",
+                },
+                duration: 0.75,
+              });
+          }
+        };
+
+        // ctx.add 経由で作ることで、ブレークポイント切替時の revert 対象に含める
+        animateRef.current = (toOpen) => {
+          if (toOpen === state) return;
+          state = toOpen;
+          ctx.add(() => build(toOpen));
+        };
       },
     );
 
     return () => {
-      timelineRef.current = null;
+      animateRef.current = null;
       mm.revert();
     };
   }, []);
 
-  // 開閉状態の変化をタイムラインへ伝える
+  // 開閉状態の変化をアニメへ伝える
   useEffect(() => {
     openRef.current = open;
-    const tl = timelineRef.current;
-    if (tl) {
-      if (open) tl.play();
-      else tl.reverse();
+    const animate = animateRef.current;
+    if (animate) {
+      animate(open);
     } else if (!window.matchMedia(MOBILE_QUERY).matches) {
       // reduced-motion の PC は即時切替
       gsap.set(shapeRef.current, { clipPath: open ? CLIP_FULL : CLIP_CIRCLE });
@@ -309,7 +386,7 @@ export function LiquidNav() {
   };
 
   return (
-    <nav className={styles.nav} aria-label="メインナビゲーション" data-open={open}>
+    <nav ref={navRef} className={styles.nav} aria-label="メインナビゲーション" data-open={open}>
       <div ref={shapeRef} className={styles.shape} aria-hidden="true" />
 
       <button
@@ -321,7 +398,18 @@ export function LiquidNav() {
         aria-label={open ? "メニューを閉じる" : "メニューを開く"}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        {/* 3本線 ⇄ ×：中央へ寄る→回転、の2段階で変形する（CSS transition） */}
+        <svg className={styles.burger} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <g className={styles.burgerTop}>
+            <line x1="4" y1="6" x2="20" y2="6" />
+          </g>
+          <g className={styles.burgerMid}>
+            <line x1="4" y1="12" x2="20" y2="12" />
+          </g>
+          <g className={styles.burgerBottom}>
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </g>
+        </svg>
       </button>
 
       <div ref={contentRef} id={PANEL_ID} className={styles.content}>

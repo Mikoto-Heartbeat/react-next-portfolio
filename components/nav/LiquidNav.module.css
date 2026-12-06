@@ -97,6 +97,97 @@
   color: #ffffff;
 }
 
+/* ===== メニューボタン：3本線 ⇄ × ===== */
+/* g が上下移動（中央へ寄る）、line が回転を担当し、順番をずらして2段階で変形する */
+.menuBtn .burger {
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.64, 1);
+}
+
+.menuBtn:active .burger {
+  transform: scale(0.82);
+}
+
+.burger line {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.burger g,
+.burger line {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+/* 線の回転は g の移動前の座標で行われるため、各線の中心を回転軸にしないと × が右へずれて欠ける */
+.burgerTop line {
+  transform-origin: 12px 6px;
+}
+
+.burgerBottom line {
+  transform-origin: 12px 18px;
+}
+
+/* 閉じる（× → 3本線）：先に回転を戻し、その後ぷるんと上下へ広がる */
+.burger g {
+  transition: transform 0.42s cubic-bezier(0.34, 1.9, 0.5, 1) 0.18s;
+}
+
+.burger line {
+  transition: transform 0.22s cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+.burgerMid line {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.8, 0.64, 1) 0.18s,
+    opacity 0.15s ease 0.18s;
+}
+
+/* 開く（3本線 → ×）：先に中央へ寄り、その後回転して弾みながら × になる */
+.nav[data-open="true"] .burger g {
+  transition: transform 0.2s cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+.nav[data-open="true"] .burger line {
+  transition: transform 0.5s cubic-bezier(0.34, 1.9, 0.5, 1) 0.16s;
+}
+
+.nav[data-open="true"] .burgerMid line {
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.18s ease-in,
+    opacity 0.12s ease-in;
+}
+
+.nav[data-open="true"] .burgerTop {
+  transform: translateY(6px);
+}
+
+.nav[data-open="true"] .burgerBottom {
+  transform: translateY(-6px);
+}
+
+.nav[data-open="true"] .burgerTop line {
+  transform: rotate(45deg);
+}
+
+.nav[data-open="true"] .burgerBottom line {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuBtn .burger,
+  .burger g,
+  .burger line,
+  .nav[data-open="true"] .burger g,
+  .nav[data-open="true"] .burger line,
+  .nav[data-open="true"] .burgerMid line {
+    transition: none;
+  }
+}
+
 /* ===== ブロブ ===== */
 .gooLayer {
   position: absolute;

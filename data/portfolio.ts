@@ -9,7 +9,7 @@ export type Photo = { src: string; alt: string };
 export const photos = {
   hero: { src: unsplash("photo-1507525428034-b723cf961d3e"), alt: "ターコイズブルーの海" },
   circuit: { src: unsplash("photo-1518770660439-4636190af475"), alt: "回路基板のクローズアップ" },
-  portrait: { src: unsplash("photo-1500648767791-00dcc994a43e"), alt: "ポートレート" },
+  portrait: { src: unsplash(""), alt: "ポートレート" },
   globe: { src: unsplash("photo-1451187580459-43490279c0fa"), alt: "ネットワークでつながる地球" },
 } satisfies Record<string, Photo>;
 
