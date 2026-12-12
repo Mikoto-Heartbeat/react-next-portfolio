@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Noto_Sans_JP, Sora } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer } from "@/components/Footer";
 import { GlitchLoader, loaderInlineScript } from "@/components/GlitchLoader";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Footer />
         </TransitionProvider>
+        {/* Vercel Speed Insights でパフォーマンス指標を計測する */}
+        <SpeedInsights />
       </body>
     </html>
   );
