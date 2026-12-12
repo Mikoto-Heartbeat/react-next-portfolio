@@ -150,13 +150,13 @@ export const projects: Project[] = [
   {
     id: "lost-archive",
     num: "05",
-    title: "ロストアーカイブ",
+    title: "ビューティフルアーカイブ",
     jp: "セキュリティ謎解きゲーム",
     description:
       "個人制作。不思議なダンジョン風のゲームを進みながら、実際のセキュリティ上の脅威に向き合います。興味から調べ始めたら止まらなくなり、そのまま作品になりました。",
     tags: ["セキュリティ", "ゲーム制作", "個人制作"],
     traits: ["curiosity", "focus"],
-    photo: { src: "/images/Lost-Archive.png", alt: "ロストアーカイブ" },
+    photo: { src: "/images/Beautiful-Archive.png", alt: "ビューティフルアーカイブ" },
     caseStudy: {
       challenge: "セキュリティが大切だと言われても、自分ごととして実感できなかった。",
       approach: "不思議なダンジョン風のゲームに、実際にある脅威を仕掛けとして落とし込み、遊びながら向き合える構成にしました。",
